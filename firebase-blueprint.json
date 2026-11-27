@@ -1,0 +1,214 @@
+{
+  "entities": {
+    "SiteProfile": {
+      "title": "SiteProfile",
+      "description": "Public profile, hero, and about content for Sahal's portfolio.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "tagline": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "heroTitle": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "heroSubtitle": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "heroIntro": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "portraitUrl": { "type": "string", "maxLength": 800 },
+        "aboutIntro": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "aboutExperience": { "type": "string", "maxLength": 600 },
+        "aboutInterests": { "type": "string", "maxLength": 600 },
+        "aboutGoals": { "type": "string", "maxLength": 600 },
+        "personalSkills": { "type": "array", "description": "Up to 12 personal strengths" },
+        "statsYears": { "type": "string", "maxLength": 20 },
+        "statsProjects": { "type": "string", "maxLength": 20 },
+        "statsClients": { "type": "string", "maxLength": 20 },
+        "location": { "type": "string", "maxLength": 80 },
+        "availability": { "type": "string", "maxLength": 80 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "brandName",
+        "tagline",
+        "heroTitle",
+        "heroSubtitle",
+        "heroIntro",
+        "portraitUrl",
+        "aboutIntro",
+        "aboutExperience",
+        "aboutInterests",
+        "aboutGoals",
+        "personalSkills",
+        "statsYears",
+        "statsProjects",
+        "statsClients",
+        "location",
+        "availability",
+        "updatedAt"
+      ]
+    },
+    "SiteContact": {
+      "title": "SiteContact",
+      "description": "Contact details, CTA copy, and social media URLs.",
+      "type": "object",
+      "properties": {
+        "ctaHeading": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "ctaSubtext": { "type": "string", "maxLength": 400 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "location": { "type": "string", "maxLength": 120 },
+        "instagram": { "type": "string", "maxLength": 300 },
+        "youtube": { "type": "string", "maxLength": 300 },
+        "pinterest": { "type": "string", "maxLength": 300 },
+        "behance": { "type": "string", "maxLength": 300 },
+        "linkedin": { "type": "string", "maxLength": 300 },
+        "xTwitter": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ctaHeading",
+        "ctaSubtext",
+        "email",
+        "phone",
+        "location",
+        "instagram",
+        "youtube",
+        "pinterest",
+        "behance",
+        "linkedin",
+        "xTwitter",
+        "updatedAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Full-site configuration for home CTAs, about headings, images, animations, theme, navigation, SEO, and website settings.",
+      "type": "object",
+      "properties": {
+        "home": { "type": "object", "description": "Hero CTA labels and targets" },
+        "about": { "type": "object", "description": "About section kicker and heading" },
+        "images": { "type": "object", "description": "Studio and backdrop media URLs" },
+        "animations": { "type": "object", "description": "Animation toggles and speed settings" },
+        "theme": { "type": "object", "description": "Hex color palette settings" },
+        "navigation": { "type": "object", "description": "Navbar and footer navigation configuration" },
+        "seo": { "type": "object", "description": "Document title, meta description, OpenGraph, and keywords" },
+        "website": { "type": "object", "description": "Section visibility toggles, footer text, and maintenance settings" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "home",
+        "about",
+        "images",
+        "animations",
+        "theme",
+        "navigation",
+        "seo",
+        "website",
+        "updatedAt"
+      ]
+    },
+    "Skill": {
+      "title": "Skill",
+      "description": "Creative and digital skill card shown on the portfolio.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 320 },
+        "iconName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "iconName", "order", "createdAt", "updatedAt"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Service offering card shown on the portfolio.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "deliverables": { "type": "string", "maxLength": 240 },
+        "iconName": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "deliverables", "iconName", "order", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Portfolio project item with image or video media preview.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Video", "Design", "Posters", "Thumbnails", "Web"] },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "client": { "type": "string", "maxLength": 100 },
+        "year": { "type": "string", "maxLength": 20 },
+        "mediaType": { "type": "string", "enum": ["image", "video"] },
+        "mediaUrl": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "thumbnailUrl": { "type": "string", "maxLength": 800 },
+        "projectUrl": { "type": "string", "maxLength": 500 },
+        "featured": { "type": "boolean" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "category",
+        "description",
+        "client",
+        "year",
+        "mediaType",
+        "mediaUrl",
+        "thumbnailUrl",
+        "projectUrl",
+        "featured",
+        "order",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Visitor inquiry submitted through the portfolio contact form.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 150, "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" },
+        "message": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["unread", "read", "archived"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "message", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/site_profile/{docId}": {
+      "schema": { "$ref": "#/entities/SiteProfile" },
+      "description": "Public portfolio profile, hero copy, and about content (singleton doc: main)."
+    },
+    "/site_contact/{docId}": {
+      "schema": { "$ref": "#/entities/SiteContact" },
+      "description": "Public contact info, CTA copy, and social media links (singleton doc: main)."
+    },
+    "/site_settings/{docId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public theme, animations, navigation, images, SEO, and website settings (singleton doc: main)."
+    },
+    "/skills/{skillId}": {
+      "schema": { "$ref": "#/entities/Skill" },
+      "description": "Portfolio skills managed by admin."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Portfolio services managed by admin."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Portfolio gallery projects managed by admin."
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Private visitor contact messages readable only by admin."
+    }
+  }
+}

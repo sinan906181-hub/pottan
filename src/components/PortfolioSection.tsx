@@ -1,0 +1,390 @@
+import { useEffect, useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'motion/react';
+import { ArrowUpRight, Play, X } from 'lucide-react';
+import { usePortfolio } from '../context/PortfolioContext';
+import { PROJECT_CATEGORIES, type ProjectCategory, type ProjectItem } from '../types/portfolio';
+import { MediaFrame } from './MediaFrame';
+import {
+  CINEMATIC_EASE,
+  ExpandingGoldLine,
+  ImageReveal,
+  RevealHeading,
+  TiltCard,
+  useIsDesktopPointer,
+  useSafeViewportReveal,
+} from './motion/MotionPrimitives';
+
+type FilterTab = 'All' | ProjectCategory;
+
+const FILTER_TABS: FilterTab[] = ['All', ...PROJECT_CATEGORIES];
+const FEATURED_STUDIO_IMAGE = '/src/assets/images/portfolio_presentation_cinematic_1795497501171.jpg';
+
+function ProjectCard({
+  project,
+  index,
+  shouldReduceMotion,
+  isDesktopPointer,
+  onSelect,
+}: {
+  project: ProjectItem;
+  index: number;
+  shouldReduceMotion: boolean;
+  isDesktopPointer: boolean;
+  onSelect: (project: ProjectItem) => void;
+}) {
+  const cardRef = useRef<HTMLElement | null>(null);
+  const revealed = useSafeViewportReveal(cardRef);
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ['start end', 'end start'],
+  });
+  const mediaParallaxY = useTransform(scrollYProgress, [0, 1], [-8, 8]);
+
+  return (
+    <motion.article
+      ref={cardRef}
+      initial={
+        shouldReduceMotion
+          ? { opacity: 1, y: 0, scale: 1 }
+          : { opacity: 0, y: 24, scale: 0.98 }
+      }
+      animate={
+        revealed
+          ? { opacity: 1, y: 0, scale: 1 }
+          : undefined
+      }
+      transition={{
+        duration: 0.45,
+        delay: Math.min((index % 3) * 0.06, 0.2),
+        ease: CINEMATIC_EASE,
+      }}
+      className="h-full"
+    >
+      <TiltCard
+        tiltMax={2}
+        hoverY={-5}
+        hoverScale={1.012}
+        showLightSweep
+        spotlightTone="purple"
+        className="group glass-surface glass-surface-hover rounded-2xl overflow-hidden flex flex-col h-full transition-all duration-300 hover:border-[#8B5CF6]/65 hover:shadow-[0_24px_56px_-18px_rgba(124,58,237,0.4),0_0_24px_rgba(139,92,246,0.18)]"
+      >
+        {/* Media Container: strict aspect-[16/10] with full object-cover so zero blank gaps occur */}
+        <div
+          onClick={() => onSelect(project)}
+          data-cursor="media"
+          className="relative aspect-[16/10] w-full overflow-hidden bg-[#09070D] cursor-pointer z-10"
+        >
+          <ImageReveal
+            variant={index % 2 === 0 ? 'clip-bottom' : 'fade'}
+            delay={Math.min((index % 3) * 0.04, 0.16)}
+            className="w-full h-full"
+          >
+            <motion.div
+              style={{ y: isDesktopPointer && !shouldReduceMotion ? mediaParallaxY : 0 }}
+              className="w-full h-full scale-[1.06]"
+            >
+              <div className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-105">
+                <MediaFrame
+                  src={project.mediaUrl}
+                  poster={project.thumbnailUrl || FEATURED_STUDIO_IMAGE}
+                  alt={project.title}
+                  mediaType={project.mediaType}
+                  muted
+                  loop
+                  autoPlay={project.mediaType === 'video'}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </motion.div>
+          </ImageReveal>
+
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/92 via-[#050505]/25 to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-300 pointer-events-none" />
+
+          {project.mediaType === 'video' && (
+            <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/75 border border-[#8B5CF6]/45 shadow-[0_0_16px_rgba(124,58,237,0.34)] flex items-center justify-center text-white pointer-events-none">
+              <Play className="w-4 h-4 fill-white" />
+            </div>
+          )}
+
+          {/* Hover Slide-Up Title & Delayed Category */}
+          <div className="absolute inset-x-0 bottom-0 p-5 translate-y-2.5 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out pointer-events-none">
+            <p className="text-xs font-semibold text-[#F5B942] mb-0.5 transition-all duration-300 delay-75 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0">
+              {project.category} · Open Preview
+            </p>
+            <p className="font-display text-sm font-semibold text-white truncate">
+              {project.title}
+            </p>
+          </div>
+        </div>
+
+        {/* Card Body */}
+        <div className="p-6 flex-1 flex flex-col justify-between gap-5 relative z-10">
+          <div className="space-y-2.5">
+            <div className="flex items-center gap-2 text-xs text-[#D4D4D8]">
+              <span className="text-[#F5B942] font-semibold">{project.category}</span>
+              {project.client && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="truncate">{project.client}</span>
+                </>
+              )}
+              {project.year && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="tabular-nums">{project.year}</span>
+                </>
+              )}
+            </div>
+
+            <h3 className="font-display text-xl font-semibold text-white leading-snug transition-all duration-200 group-hover:-translate-y-0.5 group-hover:text-[#F5B942]">
+              {project.title}
+            </h3>
+
+            <p className="text-sm text-[#D4D4D8] leading-relaxed line-clamp-2">
+              {project.description}
+            </p>
+          </div>
+
+          <div className="pt-2">
+            <motion.button
+              type="button"
+              whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+              onClick={() => onSelect(project)}
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-[#7C3AED]/15 text-[#F5B942] border border-[#8B5CF6]/35 group-hover:bg-[#F5B942] group-hover:text-[#050505] group-hover:border-[#F5B942] hover:shadow-[0_0_22px_rgba(245,185,66,0.38)] focus-visible:outline-2 focus-visible:outline-[#F5B942] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              View Project
+              <ArrowUpRight className="w-4 h-4" />
+            </motion.button>
+          </div>
+        </div>
+      </TiltCard>
+    </motion.article>
+  );
+}
+
+export function PortfolioSection() {
+  const { projects } = usePortfolio();
+  const [activeCategory, setActiveCategory] = useState<FilterTab>('All');
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const shouldReduceMotion = useReducedMotion();
+  const isDesktopPointer = useIsDesktopPointer();
+
+  const headerRef = useRef<HTMLDivElement | null>(null);
+  const headerRevealed = useSafeViewportReveal(headerRef);
+
+  const filteredProjects =
+    activeCategory === 'All'
+      ? projects
+      : projects.filter((project) => project.category === activeCategory);
+
+  useEffect(() => {
+    if (!selectedProject) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedProject(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [selectedProject]);
+
+  return (
+    <section id="portfolio" className="relative py-16 sm:py-24 bg-[#050505] overflow-hidden">
+      {/* Subtle purple ambient glow */}
+      <div
+        aria-hidden="true"
+        className="absolute top-28 left-[12%] w-80 h-80 rounded-full bg-[#7C3AED]/10 blur-[105px] pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute bottom-24 right-[8%] w-72 h-72 rounded-full bg-[#8B5CF6]/10 blur-[100px] pointer-events-none"
+      />
+
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
+        {/* Header + Filter Bar */}
+        <div ref={headerRef} className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div className="max-w-xl">
+            <motion.p
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+              animate={headerRevealed ? { opacity: 1, y: 0 } : undefined}
+              transition={{ duration: 0.4, ease: CINEMATIC_EASE }}
+              className="text-sm font-semibold text-[#F5B942] mb-2"
+            >
+              Projects
+            </motion.p>
+            <RevealHeading
+              text="Selected creative works & digital builds"
+              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white text-balance"
+            />
+            <ExpandingGoldLine className="w-16 mt-3" />
+          </div>
+
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
+            animate={headerRevealed ? { opacity: 1, y: 0 } : undefined}
+            transition={{ duration: 0.45, delay: 0.1, ease: CINEMATIC_EASE }}
+            role="tablist"
+            aria-label="Filter projects by category"
+            className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-xl bg-[#101014]/90 border border-[#8B5CF6]/20"
+          >
+            {FILTER_TABS.map((category) => {
+              const isActive = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveCategory(category)}
+                  className={`relative px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                    isActive ? 'text-[#050505] font-semibold' : 'text-[#D4D4D8] hover:text-white'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="portfolio-filter-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-[#F5B942] shadow-[0_0_20px_rgba(245,185,66,0.35)]"
+                    />
+                  )}
+                  <span className="relative z-10">{category}</span>
+                </button>
+              );
+            })}
+          </motion.div>
+        </div>
+
+        {/* Empty State or Clean 3-Column Responsive Grid */}
+        {filteredProjects.length === 0 ? (
+          <div className="glass-surface rounded-2xl p-12 text-center space-y-3">
+            <p className="font-display text-xl font-semibold text-white">
+              No projects in {activeCategory} yet
+            </p>
+            <p className="text-sm text-[#D4D4D8]">
+              Select another category to explore more work.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredProjects.map((project, index) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                shouldReduceMotion={Boolean(shouldReduceMotion)}
+                isDesktopPointer={isDesktopPointer}
+                onSelect={setSelectedProject}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Fullscreen Project Lightbox Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-modal-title"
+            className="fixed inset-0 z-50 bg-[#050505]/92 backdrop-blur-lg flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+            onClick={() => setSelectedProject(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 16 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 10 }}
+              transition={{ duration: 0.25, ease: CINEMATIC_EASE }}
+              className="relative w-full max-w-4xl bg-[#101014] border border-[#8B5CF6]/30 rounded-2xl overflow-hidden shadow-[0_28px_90px_rgba(0,0,0,0.88),0_0_60px_rgba(124,58,237,0.22)] my-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                aria-label="Close project preview"
+                onClick={() => setSelectedProject(null)}
+                className="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-black/75 border border-[#8B5CF6]/35 text-white hover:bg-[#F5B942] hover:text-[#050505] hover:border-[#F5B942] transition-colors flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="aspect-video bg-black w-full">
+                <MediaFrame
+                  src={selectedProject.mediaUrl}
+                  poster={selectedProject.thumbnailUrl}
+                  alt={selectedProject.title}
+                  mediaType={selectedProject.mediaType}
+                  controls
+                  autoPlay={selectedProject.mediaType === 'video'}
+                  muted={false}
+                  className="w-full h-full object-contain bg-black"
+                />
+              </div>
+
+              <div className="p-6 sm:p-8 space-y-4">
+                <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#D4D4D8]">
+                  <span className="text-[#F5B942] font-semibold">
+                    {selectedProject.category}
+                  </span>
+                  {selectedProject.client && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span>{selectedProject.client}</span>
+                    </>
+                  )}
+                  {selectedProject.year && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span className="tabular-nums">{selectedProject.year}</span>
+                    </>
+                  )}
+                </div>
+
+                <h3
+                  id="project-modal-title"
+                  className="font-display text-2xl sm:text-3xl font-bold text-white"
+                >
+                  {selectedProject.title}
+                </h3>
+
+                <p className="text-sm sm:text-base text-[#D4D4D8] leading-relaxed">
+                  {selectedProject.description}
+                </p>
+
+                {selectedProject.projectUrl && (
+                  <div className="pt-2">
+                    <a
+                      href={selectedProject.projectUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-[#F5B942] text-[#050505] hover:bg-[#EAB308] transition-colors"
+                    >
+                      Open Live Project
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}

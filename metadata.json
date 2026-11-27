@@ -1,0 +1,6 @@
+{
+  "name": "SAHAL — Creative Digital Portfolio",
+  "description": "Personal portfolio and studio platform for Sahal — Video Editing, Graphic Design, Posters, Thumbnails, UI/UX, and Web Design.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

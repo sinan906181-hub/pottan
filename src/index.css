@@ -1,0 +1,271 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --theme-bg-primary: #050505;
+    --theme-bg-secondary: #09070D;
+    --theme-card-surface: #101014;
+    --theme-purple: #7C3AED;
+    --theme-purple-glow: #8B5CF6;
+    --theme-pink: #EC4899;
+    --theme-blue: #3B82F6;
+    --theme-cyan: #06B6D4;
+    --theme-gold: #F5B942;
+    --theme-gold-hover: #EAB308;
+    --theme-text-primary: #FFFFFF;
+    --theme-text-muted: #D4D4D8;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--theme-bg-primary);
+    color: var(--theme-text-primary);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark luxury #101014 glassmorphism surfaces */
+.glass-surface {
+  background: rgba(16, 16, 20, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(139, 92, 246, 0.22);
+  box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.85);
+}
+
+.glass-surface-hover {
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-surface-hover:hover {
+  background: rgba(18, 16, 26, 0.94);
+  border-color: rgba(139, 92, 246, 0.5);
+  box-shadow: 0 20px 48px -18px rgba(124, 58, 237, 0.32), 0 8px 24px -12px rgba(0, 0, 0, 0.78);
+  transform: translateY(-4px);
+}
+
+/* Subtle architectural studio grid */
+.bg-studio-grid {
+  background-image:
+    linear-gradient(to right, rgba(139, 92, 246, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle SVG film grain noise */
+.bg-noise-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* Hover light-reflection sweep for cards and CTA buttons */
+.btn-light-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-light-sweep::after {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -70%;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 100%
+  );
+  transform: skewX(-22deg) translate3d(-120%, 0, 0);
+  pointer-events: none;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-light-sweep:hover::after {
+  transform: skewX(-22deg) translate3d(380%, 0, 0);
+}
+
+.card-hover-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-hover-sheen::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -85%;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 35%,
+    rgba(139, 92, 246, 0.14) 52%,
+    rgba(245, 185, 66, 0.08) 68%,
+    transparent 100%
+  );
+  transform: skewX(-20deg) translate3d(0, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+  transition:
+    transform 760ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 280ms ease-out;
+}
+
+.card-hover-sheen:hover::before {
+  opacity: 1;
+  transform: skewX(-20deg) translate3d(340%, 0, 0);
+}
+
+/* Ambient animations (pure GPU transform & opacity) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes gradient-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, -2%, 0) scale(1.05);
+  }
+}
+
+@keyframes aurora-shift {
+  0%, 100% {
+    transform: translate3d(-1.5%, 0, 0) scale(1);
+    opacity: 0.38;
+  }
+  50% {
+    transform: translate3d(1.5%, -1.5%, 0) scale(1.04);
+    opacity: 0.55;
+  }
+}
+
+@keyframes beam-drift {
+  0%, 100% {
+    transform: translate3d(-3%, -2%, 0) rotate(-18deg);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) rotate(-15deg);
+    opacity: 0.45;
+  }
+}
+
+@keyframes sheen-sweep {
+  0% {
+    transform: translate3d(-130%, 0, 0);
+  }
+  100% {
+    transform: translate3d(240%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+.animate-gradient-drift {
+  animation: gradient-drift 16s ease-in-out infinite;
+}
+
+.animate-aurora-shift {
+  animation: aurora-shift 16s ease-in-out infinite;
+}
+
+.animate-beam-drift {
+  animation: beam-drift 18s ease-in-out infinite;
+}
+
+.animate-sheen-sweep {
+  animation: sheen-sweep 7.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-float-slow,
+  .animate-gradient-drift,
+  .animate-aurora-shift,
+  .animate-beam-drift,
+  .animate-sheen-sweep {
+    animation: none !important;
+  }
+  .btn-light-sweep::after,
+  .card-hover-sheen::before {
+    display: none !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #23202E;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3B3452;
+}
