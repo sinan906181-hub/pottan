@@ -72,13 +72,13 @@ function ProjectCard({
         hoverScale={1.012}
         showLightSweep
         spotlightTone="purple"
-        className="group glass-surface glass-surface-hover rounded-2xl overflow-hidden flex flex-col h-full transition-all duration-300 hover:border-[#8B5CF6]/65 hover:shadow-[0_24px_56px_-18px_rgba(124,58,237,0.4),0_0_24px_rgba(139,92,246,0.18)]"
+        className="group glass-surface glass-surface-hover rounded-2xl overflow-hidden flex flex-col h-full transition-all duration-300 hover:border-[#8B5CF6]/65 hover:shadow-[0_24px_56px_-18px_rgba(139,92,246,0.42),0_0_24px_rgba(168,85,247,0.18)]"
       >
-        {/* Media Container: strict aspect-[16/10] with full object-cover so zero blank gaps occur */}
+        {/* Media Container */}
         <div
           onClick={() => onSelect(project)}
           data-cursor="media"
-          className="relative aspect-[16/10] w-full overflow-hidden bg-[#09070D] cursor-pointer z-10"
+          className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A0A0F] cursor-pointer z-10"
         >
           <ImageReveal
             variant={index % 2 === 0 ? 'clip-bottom' : 'fade'}
@@ -104,17 +104,17 @@ function ProjectCard({
             </motion.div>
           </ImageReveal>
 
-          <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/92 via-[#050505]/25 to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-300 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#050507]/92 via-[#050507]/25 to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-300 pointer-events-none" />
 
           {project.mediaType === 'video' && (
-            <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/75 border border-[#8B5CF6]/45 shadow-[0_0_16px_rgba(124,58,237,0.34)] flex items-center justify-center text-white pointer-events-none">
+            <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#050507]/80 border border-[#8B5CF6]/50 shadow-[0_0_16px_rgba(139,92,246,0.35)] flex items-center justify-center text-white pointer-events-none">
               <Play className="w-4 h-4 fill-white" />
             </div>
           )}
 
-          {/* Hover Slide-Up Title & Delayed Category */}
+          {/* Hover Slide-Up Title & Gold Category */}
           <div className="absolute inset-x-0 bottom-0 p-5 translate-y-2.5 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-out pointer-events-none">
-            <p className="text-xs font-semibold text-[#F5B942] mb-0.5 transition-all duration-300 delay-75 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0">
+            <p className="text-xs font-semibold text-[#D4AF37] mb-0.5 transition-all duration-300 delay-75 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0">
               {project.category} · Open Preview
             </p>
             <p className="font-display text-sm font-semibold text-white truncate">
@@ -126,8 +126,8 @@ function ProjectCard({
         {/* Card Body */}
         <div className="p-6 flex-1 flex flex-col justify-between gap-5 relative z-10">
           <div className="space-y-2.5">
-            <div className="flex items-center gap-2 text-xs text-[#D4D4D8]">
-              <span className="text-[#F5B942] font-semibold">{project.category}</span>
+            <div className="flex items-center gap-2 text-xs text-[#A1A1AA]">
+              <span className="text-[#D4AF37] font-semibold">{project.category}</span>
               {project.client && (
                 <>
                   <span aria-hidden="true">·</span>
@@ -142,11 +142,11 @@ function ProjectCard({
               )}
             </div>
 
-            <h3 className="font-display text-xl font-semibold text-white leading-snug transition-all duration-200 group-hover:-translate-y-0.5 group-hover:text-[#F5B942]">
+            <h3 className="font-display text-xl font-semibold text-white leading-snug transition-all duration-200 group-hover:-translate-y-0.5 group-hover:text-[#C084FC]">
               {project.title}
             </h3>
 
-            <p className="text-sm text-[#D4D4D8] leading-relaxed line-clamp-2">
+            <p className="text-sm text-[#A1A1AA] leading-relaxed line-clamp-2">
               {project.description}
             </p>
           </div>
@@ -157,10 +157,10 @@ function ProjectCard({
               whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
               whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
               onClick={() => onSelect(project)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-[#7C3AED]/15 text-[#F5B942] border border-[#8B5CF6]/35 group-hover:bg-[#F5B942] group-hover:text-[#050505] group-hover:border-[#F5B942] hover:shadow-[0_0_22px_rgba(245,185,66,0.38)] focus-visible:outline-2 focus-visible:outline-[#F5B942] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
+              className="btn-light-sweep inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-[#0A0A0F]/80 text-white border border-[#8B5CF6]/40 group-hover:bg-gradient-to-r group-hover:from-[#8B5CF6] group-hover:to-[#A855F7] group-hover:border-[#D4AF37]/40 hover:shadow-[0_0_24px_rgba(139,92,246,0.45)] focus-visible:outline-2 focus-visible:outline-[#D4AF37] transition-all duration-200 whitespace-nowrap shrink-0 cursor-pointer"
             >
               View Project
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowUpRight className="w-4 h-4 text-[#D4AF37] group-hover:text-[#F5D76E]" />
             </motion.button>
           </div>
         </div>
@@ -202,15 +202,15 @@ export function PortfolioSection() {
   }, [selectedProject]);
 
   return (
-    <section id="portfolio" className="relative py-16 sm:py-24 bg-[#050505] overflow-hidden">
+    <section id="portfolio" className="relative py-16 sm:py-24 bg-[#08080D] overflow-hidden">
       {/* Subtle purple ambient glow */}
       <div
         aria-hidden="true"
-        className="absolute top-28 left-[12%] w-80 h-80 rounded-full bg-[#7C3AED]/10 blur-[105px] pointer-events-none"
+        className="absolute top-28 left-[12%] w-80 h-80 rounded-full bg-[#8B5CF6]/10 blur-[105px] pointer-events-none"
       />
       <div
         aria-hidden="true"
-        className="absolute bottom-24 right-[8%] w-72 h-72 rounded-full bg-[#8B5CF6]/10 blur-[100px] pointer-events-none"
+        className="absolute bottom-24 right-[8%] w-72 h-72 rounded-full bg-[#A855F7]/8 blur-[100px] pointer-events-none"
       />
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
@@ -221,12 +221,14 @@ export function PortfolioSection() {
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
               animate={headerRevealed ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.4, ease: CINEMATIC_EASE }}
-              className="text-sm font-semibold text-[#F5B942] mb-2"
+              className="text-sm font-semibold text-[#D4AF37] mb-2"
             >
               Projects
             </motion.p>
             <RevealHeading
               text="Selected creative works & digital builds"
+              highlightWords={['digital', 'builds']}
+              highlightTone="purple"
               className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white text-balance"
             />
             <ExpandingGoldLine className="w-16 mt-3" />
@@ -238,7 +240,7 @@ export function PortfolioSection() {
             transition={{ duration: 0.45, delay: 0.1, ease: CINEMATIC_EASE }}
             role="tablist"
             aria-label="Filter projects by category"
-            className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-xl bg-[#101014]/90 border border-[#8B5CF6]/20"
+            className="inline-flex flex-wrap items-center gap-1 p-1.5 rounded-xl bg-[#111116]/95 border border-white/[0.08]"
           >
             {FILTER_TABS.map((category) => {
               const isActive = activeCategory === category;
@@ -250,14 +252,14 @@ export function PortfolioSection() {
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(category)}
                   className={`relative px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
-                    isActive ? 'text-[#050505] font-semibold' : 'text-[#D4D4D8] hover:text-white'
+                    isActive ? 'text-white font-semibold' : 'text-[#A1A1AA] hover:text-white'
                   }`}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="portfolio-filter-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-lg bg-[#F5B942] shadow-[0_0_20px_rgba(245,185,66,0.35)]"
+                      className="absolute inset-0 rounded-lg bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] border border-[#D4AF37]/35 shadow-[0_0_20px_rgba(139,92,246,0.4)]"
                     />
                   )}
                   <span className="relative z-10">{category}</span>
@@ -273,7 +275,7 @@ export function PortfolioSection() {
             <p className="font-display text-xl font-semibold text-white">
               No projects in {activeCategory} yet
             </p>
-            <p className="text-sm text-[#D4D4D8]">
+            <p className="text-sm text-[#A1A1AA]">
               Select another category to explore more work.
             </p>
           </div>
@@ -304,7 +306,7 @@ export function PortfolioSection() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
-            className="fixed inset-0 z-50 bg-[#050505]/92 backdrop-blur-lg flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+            className="fixed inset-0 z-50 bg-[#050507]/92 backdrop-blur-lg flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
             onClick={() => setSelectedProject(null)}
           >
             <motion.div
@@ -312,19 +314,19 @@ export function PortfolioSection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 10 }}
               transition={{ duration: 0.25, ease: CINEMATIC_EASE }}
-              className="relative w-full max-w-4xl bg-[#101014] border border-[#8B5CF6]/30 rounded-2xl overflow-hidden shadow-[0_28px_90px_rgba(0,0,0,0.88),0_0_60px_rgba(124,58,237,0.22)] my-auto"
+              className="relative w-full max-w-4xl bg-[#111116] border border-[#8B5CF6]/30 rounded-2xl overflow-hidden shadow-[0_28px_90px_rgba(0,0,0,0.9),0_0_60px_rgba(139,92,246,0.22)] my-auto"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 type="button"
                 aria-label="Close project preview"
                 onClick={() => setSelectedProject(null)}
-                className="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-black/75 border border-[#8B5CF6]/35 text-white hover:bg-[#F5B942] hover:text-[#050505] hover:border-[#F5B942] transition-colors flex items-center justify-center cursor-pointer"
+                className="absolute top-4 right-4 z-10 w-11 h-11 rounded-full bg-[#050507]/80 border border-[#8B5CF6]/40 text-white hover:bg-gradient-to-r hover:from-[#8B5CF6] hover:to-[#A855F7] hover:border-[#D4AF37]/50 transition-all flex items-center justify-center cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="aspect-video bg-black w-full">
+              <div className="aspect-video bg-[#050507] w-full">
                 <MediaFrame
                   src={selectedProject.mediaUrl}
                   poster={selectedProject.thumbnailUrl}
@@ -333,13 +335,13 @@ export function PortfolioSection() {
                   controls
                   autoPlay={selectedProject.mediaType === 'video'}
                   muted={false}
-                  className="w-full h-full object-contain bg-black"
+                  className="w-full h-full object-contain bg-[#050507]"
                 />
               </div>
 
               <div className="p-6 sm:p-8 space-y-4">
-                <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#D4D4D8]">
-                  <span className="text-[#F5B942] font-semibold">
+                <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-[#A1A1AA]">
+                  <span className="text-[#D4AF37] font-semibold">
                     {selectedProject.category}
                   </span>
                   {selectedProject.client && (
@@ -363,7 +365,7 @@ export function PortfolioSection() {
                   {selectedProject.title}
                 </h3>
 
-                <p className="text-sm sm:text-base text-[#D4D4D8] leading-relaxed">
+                <p className="text-sm sm:text-base text-[#A1A1AA] leading-relaxed">
                   {selectedProject.description}
                 </p>
 
@@ -373,10 +375,10 @@ export function PortfolioSection() {
                       href={selectedProject.projectUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-[#F5B942] text-[#050505] hover:bg-[#EAB308] transition-colors"
+                      className="btn-light-sweep inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] text-white border border-[#D4AF37]/30 shadow-[0_0_24px_rgba(139,92,246,0.35)] hover:shadow-[0_0_32px_rgba(168,85,247,0.55)] transition-all"
                     >
                       Open Live Project
-                      <ArrowUpRight className="w-4 h-4" />
+                      <ArrowUpRight className="w-4 h-4 text-[#F5D76E]" />
                     </a>
                   </div>
                 )}

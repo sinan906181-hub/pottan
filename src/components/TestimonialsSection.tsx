@@ -68,7 +68,7 @@ export function TestimonialsSection() {
   };
 
   return (
-    <section className="relative py-16 sm:py-24 border-b border-white/[0.06]">
+    <section className="relative py-16 sm:py-24 border-b border-white/[0.08] bg-[#08080D]">
       <div ref={ref} className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
@@ -77,7 +77,7 @@ export function TestimonialsSection() {
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10"
         >
           <div className="max-w-xl">
-            <p className="text-sm font-medium text-[#E5A93C] mb-2">Testimonials</p>
+            <p className="text-sm font-medium text-[#D4AF37] mb-2">Testimonials</p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white text-balance">
               Trusted by creators and modern studios
             </h2>
@@ -88,7 +88,7 @@ export function TestimonialsSection() {
               type="button"
               onClick={handlePrev}
               aria-label="Previous testimonial"
-              className="w-10 h-10 rounded-xl glass-surface text-zinc-300 hover:text-white hover:border-[#E5A93C]/40 flex items-center justify-center transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-xl glass-surface text-[#A1A1AA] hover:text-white hover:border-[#8B5CF6]/55 flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -96,7 +96,7 @@ export function TestimonialsSection() {
               type="button"
               onClick={handleNext}
               aria-label="Next testimonial"
-              className="w-10 h-10 rounded-xl glass-surface text-zinc-300 hover:text-white hover:border-[#E5A93C]/40 flex items-center justify-center transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-xl glass-surface text-[#A1A1AA] hover:text-white hover:border-[#8B5CF6]/55 flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -119,19 +119,19 @@ export function TestimonialsSection() {
               transition={{ duration: 0.38, ease: CINEMATIC_EASE }}
               className="space-y-6"
             >
-              <Quote className="w-7 h-7 text-[#E5A93C]/70" />
-              <blockquote className="font-display text-xl sm:text-2xl text-zinc-100 leading-relaxed max-w-4xl">
+              <Quote className="w-7 h-7 text-[#D4AF37]/75" />
+              <blockquote className="font-display text-xl sm:text-2xl text-white/95 leading-relaxed max-w-4xl">
                 &ldquo;{current.quote}&rdquo;
               </blockquote>
 
               <div className="pt-4 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-semibold text-white">{current.name}</p>
-                  <p className="text-xs text-zinc-400">
+                  <p className="text-xs text-[#A1A1AA]">
                     {current.role} · {current.company}
                   </p>
                 </div>
-                <span className="text-xs font-medium text-[#E5A93C] tabular-nums">
+                <span className="text-xs font-medium text-[#D4AF37] tabular-nums">
                   {current.outcome}
                 </span>
               </div>
@@ -147,12 +147,14 @@ export function TestimonialsSection() {
                   aria-label={`Show testimonial ${idx + 1}`}
                   onClick={() => setActiveIndex(idx)}
                   className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    idx === activeIndex ? 'w-7 bg-[#E5A93C]' : 'w-2.5 bg-white/20 hover:bg-white/40'
+                    idx === activeIndex
+                      ? 'w-7 bg-gradient-to-r from-[#8B5CF6] to-[#D4AF37]'
+                      : 'w-2.5 bg-white/20 hover:bg-white/40'
                   }`}
                 />
               ))}
             </div>
-            <span className="font-mono-tabular text-xs text-zinc-500">
+            <span className="font-mono-tabular text-xs text-[#A1A1AA]">
               {String(activeIndex + 1).padStart(2, '0')} / {String(TESTIMONIALS.length).padStart(2, '0')}
             </span>
           </div>

@@ -118,7 +118,7 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="font-display text-2xl font-bold text-white">Projects</h2>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-[#A1A1AA]">
             Add, edit, upload media, and organize projects shown in the public gallery.
           </p>
         </div>
@@ -128,7 +128,7 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
             setError('');
             setEditing({ ...EMPTY_DRAFT, order: projects.length + 1 });
           }}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl bg-[#E5A93C] text-[#08080A] hover:bg-[#EEB854] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] text-white border border-[#D4AF37]/30 hover:shadow-[0_0_24px_rgba(139,92,246,0.38)] transition-all whitespace-nowrap shrink-0 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           Add Project
@@ -138,13 +138,13 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
       {/* Filters */}
       <div className="flex flex-col md:flex-row gap-3 md:items-center justify-between">
         <div className="relative flex-1 max-w-sm">
-          <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#A1A1AA] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search projects..."
-            className="w-full pl-10 pr-4 py-2 text-sm rounded-xl bg-[#111115] border border-white/10 text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#E5A93C]"
+            className="w-full pl-10 pr-4 py-2 text-sm rounded-xl bg-[#111116] border border-[#8B5CF6]/25 text-white placeholder:text-[#A1A1AA]/60 focus:outline-none focus:border-[#8B5CF6]"
           />
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -153,10 +153,10 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
               key={cat}
               type="button"
               onClick={() => setFilterCat(cat)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 filterCat === cat
-                  ? 'bg-[#E5A93C] text-[#08080A] border-[#E5A93C] font-semibold'
-                  : 'bg-[#111115] text-zinc-400 border-white/10 hover:text-white'
+                  ? 'bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] text-white border-[#D4AF37]/40 font-semibold'
+                  : 'bg-[#111116] text-[#A1A1AA] border-[#8B5CF6]/20 hover:text-white'
               }`}
             >
               {cat}
@@ -167,7 +167,7 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
 
       {/* Editor Modal / Panel */}
       {editing && (
-        <div className="bg-[#111115] border border-white/15 rounded-2xl p-6 space-y-5">
+        <div className="bg-[#111116] border border-[#8B5CF6]/25 rounded-2xl p-6 space-y-5">
           <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
             <h3 className="font-display text-lg font-semibold text-white">
               {editing.id ? 'Edit Project' : 'New Project'}
@@ -176,7 +176,7 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
               type="button"
               onClick={() => setEditing(null)}
               aria-label="Close project editor"
-              className="w-9 h-9 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] flex items-center justify-center cursor-pointer"
+              className="w-9 h-9 rounded-lg text-[#A1A1AA] hover:text-white hover:bg-white/[0.06] flex items-center justify-center cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -185,7 +185,7 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
           <form onSubmit={handleSave} className="space-y-5">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="block text-xs font-medium text-zinc-300">Project Title</label>
+                <label className="block text-xs font-medium text-[#A1A1AA]">Project Title</label>
                 <input
                   type="text"
                   required
@@ -193,19 +193,19 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
                   value={editing.title}
                   onChange={(e) => setEditing({ ...editing, title: e.target.value })}
                   placeholder="e.g. Horizon Brand Film"
-                  className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#08080A] border border-white/10 text-white focus:outline-none focus:border-[#E5A93C]"
+                  className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-white focus:outline-none focus:border-[#8B5CF6]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-zinc-300">Category</label>
+                  <label className="block text-xs font-medium text-[#A1A1AA]">Category</label>
                   <select
                     value={editing.category}
                     onChange={(e) =>
                       setEditing({ ...editing, category: e.target.value as ProjectCategory })
                     }
-                    className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#08080A] border border-white/10 text-white focus:outline-none focus:border-[#E5A93C]"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-white focus:outline-none focus:border-[#8B5CF6]"
                   >
                     {PROJECT_CATEGORIES.map((cat) => (
                       <option key={cat} value={cat}>
@@ -216,7 +216,7 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-zinc-300">Media Type</label>
+                  <label className="block text-xs font-medium text-[#A1A1AA]">Media Type</label>
                   <select
                     value={editing.mediaType}
                     onChange={(e) =>
@@ -225,7 +225,7 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
                         mediaType: e.target.value === 'video' ? 'video' : 'image',
                       })
                     }
-                    className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#08080A] border border-white/10 text-white focus:outline-none focus:border-[#E5A93C]"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-white focus:outline-none focus:border-[#8B5CF6]"
                   >
                     <option value="image">Image</option>
                     <option value="video">Video</option>
@@ -234,31 +234,31 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
               </div>
 
               <div className="space-y-1.5">
-                <label className="block text-xs font-medium text-zinc-300">Client</label>
+                <label className="block text-xs font-medium text-[#A1A1AA]">Client</label>
                 <input
                   type="text"
                   maxLength={FIELD_LIMITS.projectClient}
                   value={editing.client}
                   onChange={(e) => setEditing({ ...editing, client: e.target.value })}
                   placeholder="Client or brand name"
-                  className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#08080A] border border-white/10 text-white focus:outline-none focus:border-[#E5A93C]"
+                  className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-white focus:outline-none focus:border-[#8B5CF6]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-zinc-300">Year</label>
+                  <label className="block text-xs font-medium text-[#A1A1AA]">Year</label>
                   <input
                     type="text"
                     maxLength={FIELD_LIMITS.projectYear}
                     value={editing.year}
                     onChange={(e) => setEditing({ ...editing, year: e.target.value })}
                     placeholder="2026"
-                    className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#08080A] border border-white/10 text-white focus:outline-none focus:border-[#E5A93C]"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-white focus:outline-none focus:border-[#8B5CF6]"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-zinc-300">Sort Order</label>
+                  <label className="block text-xs font-medium text-[#A1A1AA]">Sort Order</label>
                   <input
                     type="number"
                     min={0}
@@ -267,18 +267,18 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
                     onChange={(e) =>
                       setEditing({ ...editing, order: Number(e.target.value) || 0 })
                     }
-                    className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#08080A] border border-white/10 text-white font-mono-tabular focus:outline-none focus:border-[#E5A93C]"
+                    className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-white font-mono-tabular focus:outline-none focus:border-[#8B5CF6]"
                   />
                 </div>
               </div>
             </div>
 
             {/* Upload Image or Video + Preview */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start p-4 rounded-xl bg-[#08080A] border border-white/[0.08]">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start p-4 rounded-xl bg-[#050507] border border-[#8B5CF6]/20">
               <div className="md:col-span-7 space-y-3">
                 <div className="flex flex-wrap items-center gap-3">
-                  <label className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-white/[0.08] text-white border border-white/15 hover:border-[#E5A93C]/50 cursor-pointer transition-colors">
-                    <Upload className="w-4 h-4 text-[#E5A93C]" />
+                  <label className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-[#8B5CF6]/15 text-white border border-[#8B5CF6]/35 hover:border-[#D4AF37]/60 cursor-pointer transition-colors">
+                    <Upload className="w-4 h-4 text-[#D4AF37]" />
                     {uploading ? 'Uploading...' : 'Upload Image / Video'}
                     <input
                       type="file"
@@ -289,7 +289,7 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
                     />
                   </label>
                   {editing.mediaType === 'video' && (
-                    <label className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg bg-white/[0.05] text-zinc-200 border border-white/10 hover:border-white/25 cursor-pointer">
+                    <label className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg bg-[#111116] text-[#A1A1AA] border border-[#8B5CF6]/25 hover:border-[#D4AF37]/50 hover:text-white cursor-pointer">
                       <Upload className="w-3.5 h-3.5" />
                       Upload Video Poster
                       <input
@@ -304,7 +304,7 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-zinc-400">
+                  <label className="block text-xs font-medium text-[#A1A1AA]">
                     Or paste Media URL (image/video)
                   </label>
                   <input
@@ -314,12 +314,12 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
                     value={editing.mediaUrl}
                     onChange={(e) => setEditing({ ...editing, mediaUrl: e.target.value })}
                     placeholder="/uploads/... or https://..."
-                    className="w-full px-3.5 py-2 text-xs rounded-lg bg-[#111115] border border-white/10 text-white focus:outline-none focus:border-[#E5A93C]"
+                    className="w-full px-3.5 py-2 text-xs rounded-lg bg-[#111116] border border-[#8B5CF6]/25 text-white focus:outline-none focus:border-[#8B5CF6]"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-medium text-zinc-400">
+                  <label className="block text-xs font-medium text-[#A1A1AA]">
                     External Project Link (optional)
                   </label>
                   <input
@@ -328,12 +328,12 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
                     value={editing.projectUrl}
                     onChange={(e) => setEditing({ ...editing, projectUrl: e.target.value })}
                     placeholder="https://..."
-                    className="w-full px-3.5 py-2 text-xs rounded-lg bg-[#111115] border border-white/10 text-white focus:outline-none focus:border-[#E5A93C]"
+                    className="w-full px-3.5 py-2 text-xs rounded-lg bg-[#111116] border border-[#8B5CF6]/25 text-white focus:outline-none focus:border-[#8B5CF6]"
                   />
                 </div>
               </div>
 
-              <div className="md:col-span-5 aspect-video rounded-lg overflow-hidden border border-white/10 bg-[#111115]">
+              <div className="md:col-span-5 aspect-video rounded-lg overflow-hidden border border-[#8B5CF6]/20 bg-[#111116]">
                 <MediaFrame
                   src={editing.mediaUrl}
                   poster={editing.thumbnailUrl}
@@ -346,7 +346,7 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-zinc-300">Description</label>
+              <label className="block text-xs font-medium text-[#A1A1AA]">Description</label>
               <textarea
                 required
                 rows={3}
@@ -354,16 +354,16 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
                 value={editing.description}
                 onChange={(e) => setEditing({ ...editing, description: e.target.value })}
                 placeholder="Describe the creative direction, execution, and result..."
-                className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#08080A] border border-white/10 text-white focus:outline-none focus:border-[#E5A93C]"
+                className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-white focus:outline-none focus:border-[#8B5CF6]"
               />
             </div>
 
-            <label className="inline-flex items-center gap-2.5 text-sm text-zinc-300 cursor-pointer">
+            <label className="inline-flex items-center gap-2.5 text-sm text-[#A1A1AA] cursor-pointer">
               <input
                 type="checkbox"
                 checked={editing.featured}
                 onChange={(e) => setEditing({ ...editing, featured: e.target.checked })}
-                className="w-4 h-4 accent-[#E5A93C] rounded"
+                className="w-4 h-4 accent-[#8B5CF6] rounded"
               />
               Feature as wide showcase tile when viewing All projects
             </label>
@@ -374,14 +374,14 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
               <button
                 type="button"
                 onClick={() => setEditing(null)}
-                className="px-4 py-2 text-sm font-medium rounded-xl text-zinc-300 hover:text-white hover:bg-white/[0.06] cursor-pointer"
+                className="px-4 py-2 text-sm font-medium rounded-xl text-[#A1A1AA] hover:text-white hover:bg-white/[0.06] cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving || uploading}
-                className="px-5 py-2.5 text-sm font-semibold rounded-xl bg-[#E5A93C] text-[#08080A] hover:bg-[#EEB854] disabled:opacity-60 cursor-pointer"
+                className="px-5 py-2.5 text-sm font-semibold rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] text-white border border-[#D4AF37]/30 hover:shadow-[0_0_24px_rgba(139,92,246,0.38)] disabled:opacity-60 cursor-pointer"
               >
                 {saving ? 'Saving...' : 'Save Project'}
               </button>
@@ -392,21 +392,21 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
 
       {/* Projects Table / Grid */}
       {filtered.length === 0 ? (
-        <div className="border border-white/[0.08] rounded-2xl p-10 text-center space-y-3 bg-[#111115]">
+        <div className="border border-[#8B5CF6]/20 rounded-2xl p-10 text-center space-y-3 bg-[#111116]">
           <p className="font-display text-lg font-semibold text-white">No matching projects</p>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-[#A1A1AA]">
             Adjust your filter or add a new project to showcase your latest work.
           </p>
         </div>
       ) : (
-        <div className="border border-white/[0.08] rounded-2xl overflow-hidden bg-[#111115] divide-y divide-white/[0.08]">
+        <div className="border border-[#8B5CF6]/20 rounded-2xl overflow-hidden bg-[#111116] divide-y divide-white/[0.08]">
           {filtered.map((project) => (
             <div
               key={project.id}
               className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors"
             >
               <div className="flex items-center gap-4 min-w-0">
-                <div className="w-24 h-14 rounded-lg overflow-hidden border border-white/10 bg-[#08080A] shrink-0">
+                <div className="w-24 h-14 rounded-lg overflow-hidden border border-[#8B5CF6]/25 bg-[#050507] shrink-0">
                   <MediaFrame
                     src={project.mediaUrl}
                     poster={project.thumbnailUrl}
@@ -416,8 +416,8 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
                   />
                 </div>
                 <div className="min-w-0 space-y-1">
-                  <div className="flex items-center gap-2 text-xs text-zinc-400">
-                    <span className="text-[#E5A93C] font-medium">{project.category}</span>
+                  <div className="flex items-center gap-2 text-xs text-[#A1A1AA]">
+                    <span className="text-[#D4AF37] font-medium">{project.category}</span>
                     <span aria-hidden="true">·</span>
                     <span className="font-mono-tabular">#{project.order}</span>
                     {project.year && (
@@ -429,14 +429,14 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
                     {project.featured && (
                       <>
                         <span aria-hidden="true">·</span>
-                        <span className="text-zinc-200">Featured</span>
+                        <span className="text-[#C084FC]">Featured</span>
                       </>
                     )}
                   </div>
                   <h4 className="font-display text-base font-semibold text-white truncate">
                     {project.title}
                   </h4>
-                  <p className="text-xs text-zinc-400 truncate max-w-xl">
+                  <p className="text-xs text-[#A1A1AA] truncate max-w-xl">
                     {project.description}
                   </p>
                 </div>
@@ -449,7 +449,7 @@ export function ProjectsPanel({ onNotify }: { onNotify: (msg: string) => void })
                     setError('');
                     setEditing({ ...project });
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-white/[0.06] text-zinc-200 hover:text-white hover:bg-white/[0.1] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-[#050507] border border-[#8B5CF6]/25 text-white hover:border-[#D4AF37]/50 cursor-pointer"
                 >
                   <Pencil className="w-3.5 h-3.5" />
                   Edit

@@ -37,15 +37,15 @@ export function MediaFrame({
       <div
         role="img"
         aria-label={alt || 'Media placeholder'}
-        className={`flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#16161C] via-[#111115] to-[#0A0A0D] text-zinc-400 p-6 text-center w-full h-full ${className}`}
+        className={`flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#161320] via-[#111116] to-[#0A0A0F] text-[#A1A1AA] p-6 text-center w-full h-full ${className}`}
       >
         {mediaType === 'video' ? (
-          <Film className="w-7 h-7 text-[#F5B942]/80" />
+          <Film className="w-7 h-7 text-[#D4AF37]/85" />
         ) : (
-          <ImageIcon className="w-7 h-7 text-[#F5B942]/80" />
+          <ImageIcon className="w-7 h-7 text-[#D4AF37]/85" />
         )}
         {alt && (
-          <span className="text-xs font-medium text-zinc-300 max-w-[220px] truncate">
+          <span className="text-xs font-medium text-white/80 max-w-[220px] truncate">
             {alt}
           </span>
         )}

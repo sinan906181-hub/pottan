@@ -24,18 +24,18 @@ export class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-[#08080A] text-[#F4F4F6] flex items-center justify-center p-6">
+        <div className="min-h-screen bg-[#050507] text-white flex items-center justify-center p-6">
           <div className="max-w-lg w-full glass-surface rounded-2xl p-8 space-y-4">
             <h2 className="font-display text-2xl font-semibold text-white">
               Something went wrong
             </h2>
-            <p className="text-sm text-zinc-400 leading-relaxed break-words">
+            <p className="text-sm text-[#A1A1AA] leading-relaxed break-words">
               {this.state.message}
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-4 py-2 text-sm font-medium rounded-lg bg-[#E5A93C] text-[#08080A] hover:bg-[#EEB854] transition-colors cursor-pointer"
+              className="btn-light-sweep px-5 py-2.5 text-sm font-semibold rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] text-white shadow-[0_0_24px_rgba(139,92,246,0.35)] hover:shadow-[0_0_32px_rgba(168,85,247,0.5)] transition-all cursor-pointer"
             >
               Reload Page
             </button>

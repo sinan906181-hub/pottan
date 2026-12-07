@@ -144,7 +144,7 @@ function AppRoutes() {
           <BackgroundAtmosphere />
 
           {settings.website.maintenanceMode && settings.website.maintenanceMessage && (
-            <div className="relative z-50 bg-[#7C3AED]/20 border-b border-[#8B5CF6]/35 px-4 py-2 text-center text-xs font-medium text-white backdrop-blur-md">
+            <div className="relative z-50 bg-[#8B5CF6]/18 border-b border-[#8B5CF6]/35 px-4 py-2 text-center text-xs font-medium text-white backdrop-blur-md">
               {settings.website.maintenanceMessage}
             </div>
           )}

@@ -64,38 +64,38 @@ export function AnimationsPanel({ onNotify }: { onNotify: (msg: string) => void 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="font-display text-2xl font-bold text-white">Animations &amp; Motion</h2>
-          <p className="text-sm text-[#D4D4D8]/80">
+          <p className="text-sm text-[#A1A1AA]">
             Configure opening curtain, custom cursor, parallax effects, ambient particles, and motion pacing.
           </p>
         </div>
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-[#F5B942] text-[#050505] hover:bg-[#EAB308] disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] text-white border border-[#D4AF37]/30 hover:shadow-[0_0_24px_rgba(139,92,246,0.38)] disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
         >
           <Save className="w-4 h-4" />
           {saving ? 'Saving...' : 'Save Animations'}
         </button>
       </div>
 
-      <div className="bg-[#101014] border border-[#8B5CF6]/20 rounded-2xl p-6 space-y-5">
+      <div className="bg-[#111116] border border-[#8B5CF6]/20 rounded-2xl p-6 space-y-5">
         <div className="space-y-4">
           {toggles.map((item) => {
             const enabled = draft[item.key];
             return (
               <label
                 key={item.key}
-                className="flex items-center justify-between gap-4 p-4 rounded-xl bg-[#050505] border border-[#8B5CF6]/15 hover:border-[#8B5CF6]/40 transition-colors cursor-pointer"
+                className="flex items-center justify-between gap-4 p-4 rounded-xl bg-[#050507] border border-[#8B5CF6]/15 hover:border-[#8B5CF6]/40 transition-colors cursor-pointer"
               >
                 <div className="space-y-0.5">
                   <p className="font-display text-sm font-semibold text-white">{item.label}</p>
-                  <p className="text-xs text-[#D4D4D8]/75">{item.description}</p>
+                  <p className="text-xs text-[#A1A1AA]">{item.description}</p>
                 </div>
                 <input
                   type="checkbox"
                   checked={enabled}
                   onChange={(e) => setDraft({ ...draft, [item.key]: e.target.checked })}
-                  className="w-5 h-5 accent-[#F5B942] rounded shrink-0 cursor-pointer"
+                  className="w-5 h-5 accent-[#8B5CF6] rounded shrink-0 cursor-pointer"
                 />
               </label>
             );
@@ -104,7 +104,7 @@ export function AnimationsPanel({ onNotify }: { onNotify: (msg: string) => void 
 
         <div className="pt-4 border-t border-[#8B5CF6]/15 space-y-3">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#F5B942]" />
+            <Sparkles className="w-4 h-4 text-[#D4AF37]" />
             <span className="font-display text-sm font-semibold text-white">Motion Speed</span>
           </div>
           <div className="grid grid-cols-3 gap-3 max-w-md">
@@ -113,10 +113,10 @@ export function AnimationsPanel({ onNotify }: { onNotify: (msg: string) => void 
                 key={speed}
                 type="button"
                 onClick={() => setDraft({ ...draft, speed })}
-                className={`py-2.5 px-4 text-xs font-semibold rounded-xl border capitalize transition-colors cursor-pointer ${
+                className={`py-2.5 px-4 text-xs font-semibold rounded-xl border capitalize transition-all cursor-pointer ${
                   draft.speed === speed
-                    ? 'bg-[#F5B942] text-[#050505] border-[#F5B942]'
-                    : 'bg-[#050505] text-[#D4D4D8] border-[#8B5CF6]/25 hover:text-white'
+                    ? 'bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] text-white border-[#D4AF37]/40'
+                    : 'bg-[#050507] text-[#A1A1AA] border-[#8B5CF6]/25 hover:text-white'
                 }`}
               >
                 {speed}

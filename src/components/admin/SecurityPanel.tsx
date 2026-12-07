@@ -183,7 +183,7 @@ export function SecurityPanel({ onNotify }: { onNotify: (msg: string) => void })
     <div className="space-y-6">
       <div>
         <h2 className="font-display text-2xl font-bold text-white">Security &amp; Access</h2>
-        <p className="text-sm text-[#D4D4D8]/80">
+        <p className="text-sm text-[#A1A1AA]">
           Update the administrator login password and customize the hidden keyboard shortcut for opening this portal.
         </p>
       </div>
@@ -191,24 +191,24 @@ export function SecurityPanel({ onNotify }: { onNotify: (msg: string) => void })
       {/* Hidden Admin Portal Keyboard Shortcut */}
       <form
         onSubmit={handleSaveShortcut}
-        className="bg-[#101014] border border-[#8B5CF6]/20 rounded-2xl p-6 space-y-5"
+        className="bg-[#111116] border border-[#8B5CF6]/20 rounded-2xl p-6 space-y-5"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#7C3AED]/15 border border-[#8B5CF6]/30 text-[#F5B942] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 text-[#D4AF37] flex items-center justify-center shrink-0">
               <Keyboard className="w-5 h-5" />
             </div>
             <div>
               <h3 className="font-display text-lg font-semibold text-white">
                 Admin Portal Keyboard Shortcut
               </h3>
-              <p className="text-xs text-[#D4D4D8]/75">
+              <p className="text-xs text-[#A1A1AA]">
                 Press this hidden key combination anywhere on the public website to open the Admin Login screen.
               </p>
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#050505] border border-[#8B5CF6]/30 text-xs font-mono-tabular text-[#F5B942] shrink-0">
+          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#050507] border border-[#8B5CF6]/30 text-xs font-mono-tabular text-[#D4AF37] shrink-0">
             <span>Active:</span>
             <span className="font-semibold text-white">{formatShortcut(shortcutDraft)}</span>
           </div>
@@ -217,7 +217,7 @@ export function SecurityPanel({ onNotify }: { onNotify: (msg: string) => void })
         {/* Interactive Recorder + Manual Controls */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
           <div className="lg:col-span-5 space-y-2">
-            <label className="block text-xs font-medium text-[#D4D4D8]">
+            <label className="block text-xs font-medium text-[#A1A1AA]">
               Quick Key Capture
             </label>
             <button
@@ -229,8 +229,8 @@ export function SecurityPanel({ onNotify }: { onNotify: (msg: string) => void })
               }}
               className={`w-full px-4 py-3 text-sm font-medium rounded-xl border transition-all text-left cursor-pointer ${
                 recording
-                  ? 'bg-[#7C3AED]/20 border-[#F5B942] text-[#F5B942] shadow-[0_0_20px_rgba(245,185,66,0.2)]'
-                  : 'bg-[#050505] border-[#8B5CF6]/25 text-white hover:border-[#8B5CF6]/60'
+                  ? 'bg-[#8B5CF6]/20 border-[#D4AF37] text-[#F5D76E] shadow-[0_0_20px_rgba(212,175,55,0.2)]'
+                  : 'bg-[#050507] border-[#8B5CF6]/25 text-white hover:border-[#8B5CF6]/60'
               }`}
             >
               {recording
@@ -240,7 +240,7 @@ export function SecurityPanel({ onNotify }: { onNotify: (msg: string) => void })
           </div>
 
           <div className="lg:col-span-5 space-y-2">
-            <label className="block text-xs font-medium text-[#D4D4D8]">
+            <label className="block text-xs font-medium text-[#A1A1AA]">
               Modifiers (Ctrl or Alt required)
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -255,8 +255,8 @@ export function SecurityPanel({ onNotify }: { onNotify: (msg: string) => void })
                   key={mod.key}
                   className={`flex items-center justify-center gap-2 px-3 py-3 rounded-xl border text-xs font-medium cursor-pointer transition-colors ${
                     shortcutDraft[mod.key]
-                      ? 'bg-[#7C3AED]/20 border-[#8B5CF6]/60 text-white'
-                      : 'bg-[#050505] border-[#8B5CF6]/20 text-[#D4D4D8]'
+                      ? 'bg-[#8B5CF6]/20 border-[#8B5CF6]/60 text-white'
+                      : 'bg-[#050507] border-[#8B5CF6]/20 text-[#A1A1AA]'
                   }`}
                 >
                   <input
@@ -265,7 +265,7 @@ export function SecurityPanel({ onNotify }: { onNotify: (msg: string) => void })
                     onChange={(e) =>
                       setShortcutDraft((prev) => ({ ...prev, [mod.key]: e.target.checked }))
                     }
-                    className="w-3.5 h-3.5 accent-[#F5B942]"
+                    className="w-3.5 h-3.5 accent-[#8B5CF6]"
                   />
                   <span>{mod.label}</span>
                 </label>
@@ -276,7 +276,7 @@ export function SecurityPanel({ onNotify }: { onNotify: (msg: string) => void })
           <div className="lg:col-span-2 space-y-2">
             <label
               htmlFor="admin-shortcut-key"
-              className="block text-xs font-medium text-[#D4D4D8]"
+              className="block text-xs font-medium text-[#A1A1AA]"
             >
               Key (A-Z, 0-9)
             </label>
@@ -290,7 +290,7 @@ export function SecurityPanel({ onNotify }: { onNotify: (msg: string) => void })
                 setShortcutDraft((prev) => ({ ...prev, key: val }));
               }}
               placeholder="E"
-              className="w-full px-3.5 py-3 text-sm font-mono-tabular font-semibold text-center uppercase rounded-xl bg-[#050505] border border-[#8B5CF6]/25 text-white focus:outline-none focus:border-[#F5B942]"
+              className="w-full px-3.5 py-3 text-sm font-mono-tabular font-semibold text-center uppercase rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-white focus:outline-none focus:border-[#8B5CF6]"
             />
           </div>
         </div>
@@ -306,7 +306,7 @@ export function SecurityPanel({ onNotify }: { onNotify: (msg: string) => void })
             type="button"
             disabled={savingShortcut}
             onClick={handleResetShortcut}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-medium rounded-xl bg-[#050505] border border-[#8B5CF6]/25 text-[#D4D4D8] hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 text-xs font-medium rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-[#A1A1AA] hover:text-white hover:border-[#D4AF37]/50 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Reset to Ctrl + Shift + E
@@ -314,7 +314,7 @@ export function SecurityPanel({ onNotify }: { onNotify: (msg: string) => void })
           <button
             type="submit"
             disabled={savingShortcut}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-[#F5B942] text-[#050505] hover:bg-[#EAB308] disabled:opacity-60 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] text-white border border-[#D4AF37]/30 hover:shadow-[0_0_24px_rgba(139,92,246,0.38)] disabled:opacity-60 cursor-pointer"
           >
             <Save className="w-4 h-4" />
             {savingShortcut ? 'Saving...' : 'Save Shortcut'}
@@ -325,15 +325,15 @@ export function SecurityPanel({ onNotify }: { onNotify: (msg: string) => void })
       {/* Change Admin Password */}
       <form
         onSubmit={handlePasswordChange}
-        className="bg-[#101014] border border-[#8B5CF6]/20 rounded-2xl p-6 space-y-5"
+        className="bg-[#111116] border border-[#8B5CF6]/20 rounded-2xl p-6 space-y-5"
       >
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#7C3AED]/15 border border-[#8B5CF6]/30 text-[#F5B942] flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 text-[#D4AF37] flex items-center justify-center shrink-0">
             <KeyRound className="w-5 h-5" />
           </div>
           <div>
             <h3 className="font-display text-lg font-semibold text-white">Change Admin Password</h3>
-            <p className="text-xs text-[#D4D4D8]/75">
+            <p className="text-xs text-[#A1A1AA]">
               Update the single administrator password. Changing your password immediately signs out older sessions.
             </p>
           </div>
@@ -343,7 +343,7 @@ export function SecurityPanel({ onNotify }: { onNotify: (msg: string) => void })
           <div className="space-y-1.5">
             <label
               htmlFor="current-admin-password"
-              className="block text-xs font-medium text-[#D4D4D8]"
+              className="block text-xs font-medium text-[#A1A1AA]"
             >
               Current Password
             </label>
@@ -356,13 +356,13 @@ export function SecurityPanel({ onNotify }: { onNotify: (msg: string) => void })
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
                 placeholder="Enter current password"
-                className="w-full px-3.5 py-2.5 pr-10 text-sm rounded-xl bg-[#050505] border border-[#8B5CF6]/25 text-white placeholder:text-[#D4D4D8]/40 focus:outline-none focus:border-[#F5B942]"
+                className="w-full px-3.5 py-2.5 pr-10 text-sm rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-white placeholder:text-[#A1A1AA]/50 focus:outline-none focus:border-[#8B5CF6]"
               />
               <button
                 type="button"
                 onClick={() => setShowCurrent((prev) => !prev)}
                 aria-label={showCurrent ? 'Hide current password' : 'Show current password'}
-                className="absolute inset-y-0 right-0 px-3 flex items-center text-[#D4D4D8]/70 hover:text-white cursor-pointer"
+                className="absolute inset-y-0 right-0 px-3 flex items-center text-[#A1A1AA] hover:text-white cursor-pointer"
               >
                 {showCurrent ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -372,7 +372,7 @@ export function SecurityPanel({ onNotify }: { onNotify: (msg: string) => void })
           <div className="space-y-1.5">
             <label
               htmlFor="new-admin-password"
-              className="block text-xs font-medium text-[#D4D4D8]"
+              className="block text-xs font-medium text-[#A1A1AA]"
             >
               New Password (min 8 chars)
             </label>
@@ -387,13 +387,13 @@ export function SecurityPanel({ onNotify }: { onNotify: (msg: string) => void })
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Enter new password"
-                className="w-full px-3.5 py-2.5 pr-10 text-sm rounded-xl bg-[#050505] border border-[#8B5CF6]/25 text-white placeholder:text-[#D4D4D8]/40 focus:outline-none focus:border-[#F5B942]"
+                className="w-full px-3.5 py-2.5 pr-10 text-sm rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-white placeholder:text-[#A1A1AA]/50 focus:outline-none focus:border-[#8B5CF6]"
               />
               <button
                 type="button"
                 onClick={() => setShowNew((prev) => !prev)}
                 aria-label={showNew ? 'Hide new password' : 'Show new password'}
-                className="absolute inset-y-0 right-0 px-3 flex items-center text-[#D4D4D8]/70 hover:text-white cursor-pointer"
+                className="absolute inset-y-0 right-0 px-3 flex items-center text-[#A1A1AA] hover:text-white cursor-pointer"
               >
                 {showNew ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -403,7 +403,7 @@ export function SecurityPanel({ onNotify }: { onNotify: (msg: string) => void })
           <div className="space-y-1.5">
             <label
               htmlFor="confirm-new-admin-password"
-              className="block text-xs font-medium text-[#D4D4D8]"
+              className="block text-xs font-medium text-[#A1A1AA]"
             >
               Confirm New Password
             </label>
@@ -418,13 +418,13 @@ export function SecurityPanel({ onNotify }: { onNotify: (msg: string) => void })
                 value={confirmNewPassword}
                 onChange={(e) => setConfirmNewPassword(e.target.value)}
                 placeholder="Confirm new password"
-                className="w-full px-3.5 py-2.5 pr-10 text-sm rounded-xl bg-[#050505] border border-[#8B5CF6]/25 text-white placeholder:text-[#D4D4D8]/40 focus:outline-none focus:border-[#F5B942]"
+                className="w-full px-3.5 py-2.5 pr-10 text-sm rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-white placeholder:text-[#A1A1AA]/50 focus:outline-none focus:border-[#8B5CF6]"
               />
               <button
                 type="button"
                 onClick={() => setShowConfirm((prev) => !prev)}
                 aria-label={showConfirm ? 'Hide confirmation password' : 'Show confirmation password'}
-                className="absolute inset-y-0 right-0 px-3 flex items-center text-[#D4D4D8]/70 hover:text-white cursor-pointer"
+                className="absolute inset-y-0 right-0 px-3 flex items-center text-[#A1A1AA] hover:text-white cursor-pointer"
               >
                 {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -442,7 +442,7 @@ export function SecurityPanel({ onNotify }: { onNotify: (msg: string) => void })
           <button
             type="submit"
             disabled={savingPassword}
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-[#F5B942] text-[#050505] hover:bg-[#EAB308] disabled:opacity-60 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] text-white border border-[#D4AF37]/30 hover:shadow-[0_0_24px_rgba(139,92,246,0.38)] disabled:opacity-60 cursor-pointer"
           >
             <KeyRound className="w-4 h-4" />
             {savingPassword ? 'Updating...' : 'Update Admin Password'}

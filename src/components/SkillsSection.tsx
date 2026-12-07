@@ -65,7 +65,7 @@ function AnimatedCounter({
   }, [active, target, delayMs, shouldReduceMotion]);
 
   return (
-    <span className="font-mono-tabular text-xs font-medium text-[#F5B942] transition-transform duration-300 group-hover:scale-105 group-hover:drop-shadow-[0_0_12px_rgba(245,185,66,0.75)]">
+    <span className="font-mono-tabular text-xs font-medium text-[#D4AF37] transition-transform duration-300 group-hover:scale-105 group-hover:text-[#F5D76E] group-hover:drop-shadow-[0_0_12px_rgba(212,175,55,0.65)]">
       {value}%
     </span>
   );
@@ -111,12 +111,12 @@ function SkillCard({
         hoverY={-6}
         hoverScale={1.015}
         showLightSweep
-        spotlightTone="multi"
-        className="group relative h-full glass-surface rounded-2xl p-6 flex flex-col justify-between gap-5 overflow-hidden transition-all duration-300 hover:border-[#8B5CF6]/75 hover:shadow-[0_24px_56px_-16px_rgba(124,58,237,0.44),0_0_24px_rgba(139,92,246,0.22)]"
+        spotlightTone="purple"
+        className="group relative h-full glass-surface rounded-2xl p-6 flex flex-col justify-between gap-5 overflow-hidden transition-all duration-300 hover:border-[#8B5CF6]/70 hover:shadow-[0_24px_56px_-16px_rgba(139,92,246,0.42),0_0_24px_rgba(168,85,247,0.2)]"
       >
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#8B5CF6]/75 via-[#06B6D4]/55 to-transparent opacity-45 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#8B5CF6]/75 via-[#A855F7]/55 to-transparent opacity-45 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
         />
 
         <div className="relative z-10 space-y-4">
@@ -137,7 +137,7 @@ function SkillCard({
                 delay: staggerDelay + 0.1,
                 ease: CINEMATIC_EASE,
               }}
-              className="w-11 h-11 rounded-xl bg-[#7C3AED]/14 border border-[#8B5CF6]/30 shadow-[0_0_20px_rgba(124,58,237,0.2)] flex items-center justify-center text-[#F5B942] transition-all duration-300 ease-out group-hover:scale-110 group-hover:-rotate-6 group-hover:border-[#06B6D4]/65 group-hover:bg-[#7C3AED]/24 group-hover:shadow-[0_0_28px_rgba(139,92,246,0.45)]"
+              className="w-11 h-11 rounded-xl bg-[#8B5CF6]/14 border border-[#8B5CF6]/30 shadow-[0_0_20px_rgba(139,92,246,0.2)] flex items-center justify-center text-[#D4AF37] transition-all duration-300 ease-out group-hover:scale-110 group-hover:-rotate-6 group-hover:text-white group-hover:border-[#A855F7]/70 group-hover:bg-gradient-to-br group-hover:from-[#8B5CF6]/35 group-hover:to-[#A855F7]/25 group-hover:shadow-[0_0_28px_rgba(168,85,247,0.45)]"
             >
               <PortfolioIcon name={skill.iconName} className="w-5 h-5" />
             </motion.div>
@@ -149,10 +149,10 @@ function SkillCard({
           </div>
 
           <div className="space-y-2">
-            <h3 className="font-display text-lg font-semibold text-white group-hover:text-[#F5B942] transition-colors duration-200">
+            <h3 className="font-display text-lg font-semibold text-white group-hover:text-[#C084FC] transition-colors duration-200">
               {skill.title}
             </h3>
-            <p className="text-sm text-[#D4D4D8] leading-relaxed">
+            <p className="text-sm text-[#A1A1AA] leading-relaxed">
               {skill.description}
             </p>
           </div>
@@ -160,7 +160,7 @@ function SkillCard({
 
         {/* Animated Progress Bar */}
         <div className="relative z-10 pt-2">
-          <div className="h-1.5 w-full rounded-full bg-[#8B5CF6]/18 overflow-hidden">
+          <div className="h-1.5 w-full rounded-full bg-white/[0.06] overflow-hidden">
             <motion.div
               initial={{ scaleX: shouldReduceMotion ? level / 100 : 0 }}
               animate={inView ? { scaleX: level / 100 } : undefined}
@@ -170,7 +170,7 @@ function SkillCard({
                 ease: CINEMATIC_EASE,
               }}
               style={{ transformOrigin: 'left' }}
-              className="h-full w-full rounded-full bg-gradient-to-r from-[#F5B942] via-[#F5B942] to-[#EAB308] shadow-[0_0_12px_rgba(245,185,66,0.55)] will-change-transform"
+              className="h-full w-full rounded-full bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D4AF37] shadow-[0_0_12px_rgba(139,92,246,0.5)] will-change-transform"
             />
           </div>
         </div>
@@ -186,11 +186,11 @@ export function SkillsSection() {
   const headerRevealed = useSafeViewportReveal(headerRef);
 
   return (
-    <section id="skills" className="relative py-16 sm:py-24 bg-[#050505] overflow-hidden">
-      {/* Subtle studio glow */}
+    <section id="skills" className="relative py-16 sm:py-24 bg-[#050507] overflow-hidden">
+      {/* Subtle electric & neon purple studio glow */}
       <div
         aria-hidden="true"
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[240px] rounded-full bg-gradient-to-r from-[#7C3AED]/[0.12] via-[#EC4899]/[0.07] to-[#06B6D4]/[0.1] blur-[90px] sm:blur-[110px] pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[240px] rounded-full bg-gradient-to-r from-[#8B5CF6]/[0.12] via-[#A855F7]/[0.08] to-[#D4AF37]/[0.06] blur-[95px] sm:blur-[115px] pointer-events-none"
       />
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
@@ -199,12 +199,14 @@ export function SkillsSection() {
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
             animate={headerRevealed ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.42, ease: CINEMATIC_EASE }}
-            className="text-sm font-semibold text-[#F5B942]"
+            className="text-sm font-semibold text-[#D4AF37]"
           >
             Skills &amp; Craft
           </motion.p>
           <RevealHeading
             text="Digital disciplines built for modern impact"
+            highlightWords={['modern', 'impact']}
+            highlightTone="purple"
             className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white text-balance"
           />
           <ExpandingGoldLine className="w-20" delay={0.14} tone="aurora" />
@@ -212,7 +214,7 @@ export function SkillsSection() {
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
             animate={headerRevealed ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.46, delay: 0.12, ease: CINEMATIC_EASE }}
-            className="text-sm sm:text-base text-[#D4D4D8] max-w-xl leading-relaxed"
+            className="text-sm sm:text-base text-[#A1A1AA] max-w-xl leading-relaxed"
           >
             Every skill combines creative storytelling with technical discipline across motion, visual identity, and web design.
           </motion.p>

@@ -41,7 +41,6 @@ export function Navbar() {
 
   const navLinks = settings.navigation.links.filter((link) => link.visible);
 
-  // Track navbar background scroll solidity & accurate active section position
   useEffect(() => {
     const sectionIds = navLinks
       .filter((l) => l.href.startsWith('#'))
@@ -53,7 +52,6 @@ export function Navbar() {
 
       if (sectionIds.length === 0) return;
 
-      // If near the bottom of the page, highlight the last section (Contact)
       const nearBottom =
         window.innerHeight + y >= document.documentElement.scrollHeight - 60;
       if (nearBottom) {
@@ -83,7 +81,6 @@ export function Navbar() {
     };
   }, [navLinks]);
 
-  // Lock background page scroll while mobile navigation drawer is open
   useEffect(() => {
     if (!mobileOpen) return;
 
@@ -134,15 +131,15 @@ export function Navbar() {
       transition={{ duration: 0.42, ease: CINEMATIC_EASE }}
       className={`${settings.navigation.sticky ? 'sticky top-0' : 'relative'} z-40 transition-all duration-300 ${
         scrolled
-          ? 'bg-[#050505]/94 backdrop-blur-xl border-b border-[#8B5CF6]/28 shadow-[0_14px_40px_-10px_rgba(124,58,237,0.32),0_0_24px_rgba(6,182,212,0.12),0_8px_28px_rgba(0,0,0,0.75)]'
-          : 'bg-[#050505]/55 backdrop-blur-md border-b border-[#8B5CF6]/14 shadow-[0_10px_30px_-12px_rgba(124,58,237,0.18)]'
+          ? 'bg-[#050507]/95 backdrop-blur-xl border-b border-[#8B5CF6]/28 shadow-[0_14px_40px_-10px_rgba(139,92,246,0.28),0_8px_28px_rgba(0,0,0,0.8)]'
+          : 'bg-[#050507]/60 backdrop-blur-md border-b border-white/[0.08] shadow-[0_10px_30px_-12px_rgba(139,92,246,0.14)]'
       }`}
     >
-      {/* Subtle multi-hue accent strip underneath navbar */}
+      {/* Subtle purple & luxury gold accent hairline */}
       <div
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-0 -bottom-px h-px bg-gradient-to-r from-transparent via-[#8B5CF6]/60 via-[#EC4899]/40 to-transparent transition-opacity duration-300 ${
-          scrolled ? 'opacity-100' : 'opacity-60'
+        className={`pointer-events-none absolute inset-x-0 -bottom-px h-px bg-gradient-to-r from-transparent via-[#8B5CF6]/65 via-[#A855F7]/45 to-transparent transition-opacity duration-300 ${
+          scrolled ? 'opacity-100' : 'opacity-65'
         }`}
       />
 
@@ -156,7 +153,7 @@ export function Navbar() {
           whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
           whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
           transition={{ duration: 0.4, delay: 0.05, ease: CINEMATIC_EASE }}
-          className="font-display text-xl font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#F5B942] rounded transition-all duration-200 hover:drop-shadow-[0_0_14px_rgba(139,92,246,0.65)]"
+          className="font-display text-xl font-bold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#D4AF37] rounded transition-all duration-200 hover:drop-shadow-[0_0_16px_rgba(168,85,247,0.65)]"
         >
           {profile.brandName}
         </motion.a>
@@ -177,19 +174,19 @@ export function Navbar() {
                 initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.36, delay: 0.08 + idx * 0.035, ease: CINEMATIC_EASE }}
-                className={`group relative py-1.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#F5B942] rounded transition-all duration-200 ${
+                className={`group relative py-1.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#D4AF37] rounded transition-all duration-200 ${
                   isActive
-                    ? 'text-white drop-shadow-[0_0_12px_rgba(245,185,66,0.45)]'
-                    : 'text-[#D4D4D8] hover:text-white'
+                    ? 'text-[#F5D76E] drop-shadow-[0_0_12px_rgba(212,175,55,0.45)]'
+                    : 'text-[#A1A1AA] hover:text-white'
                 }`}
               >
                 {link.label}
-                <span className="absolute inset-x-0 bottom-0 h-[1.5px] bg-gradient-to-r from-[#8B5CF6] via-[#EC4899] to-[#06B6D4] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out" />
+                <span className="absolute inset-x-0 bottom-0 h-[1.5px] bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-200 ease-out" />
                 {isActive && (
                   <motion.span
                     layoutId="navbar-active-indicator"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-x-0 bottom-0 h-[2px] bg-[#F5B942] rounded-full shadow-[0_0_14px_rgba(245,185,66,0.75)]"
+                    className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[#8B5CF6] via-[#D4AF37] to-[#F5D76E] rounded-full shadow-[0_0_14px_rgba(212,175,55,0.65)]"
                   />
                 )}
               </motion.a>
@@ -197,7 +194,7 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Magnetic Gold CTA + mobile menu toggle */}
+        {/* Primary Purple Gradient CTA + Mobile Drawer Trigger */}
         <div className="flex items-center gap-3 shrink-0">
           {settings.navigation.showCta && (
             <MagneticWrapper className="hidden md:inline-flex">
@@ -209,7 +206,7 @@ export function Navbar() {
                 transition={{ duration: 0.4, delay: 0.2, ease: CINEMATIC_EASE }}
                 whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
                 whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
-                className="btn-light-sweep inline-flex items-center justify-center px-4 py-2 text-xs font-semibold rounded-lg bg-[#F5B942] text-[#050505] hover:bg-[#EAB308] hover:shadow-[0_0_26px_rgba(245,185,66,0.52)] focus-visible:outline-2 focus-visible:outline-white transition-all duration-200 whitespace-nowrap shrink-0"
+                className="btn-light-sweep inline-flex items-center justify-center px-4 py-2 text-xs font-semibold rounded-lg bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] text-white border border-[#D4AF37]/30 shadow-[0_0_20px_rgba(139,92,246,0.35),0_0_10px_rgba(212,175,55,0.12)] hover:shadow-[0_0_28px_rgba(168,85,247,0.55),0_0_14px_rgba(212,175,55,0.22)] focus-visible:outline-2 focus-visible:outline-[#D4AF37] transition-all duration-200 whitespace-nowrap shrink-0"
               >
                 {settings.navigation.ctaLabel}
               </motion.a>
@@ -221,7 +218,7 @@ export function Navbar() {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-white hover:bg-[#7C3AED]/15 focus-visible:outline-2 focus-visible:outline-[#F5B942] transition-colors cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-white hover:bg-[#8B5CF6]/15 focus-visible:outline-2 focus-visible:outline-[#D4AF37] transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -236,7 +233,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0, transition: { duration: 0.24, delay: 0.06, ease: CINEMATIC_EASE } }}
             transition={{ duration: 0.26, ease: CINEMATIC_EASE }}
-            className="md:hidden overflow-hidden border-t border-[#8B5CF6]/22 bg-[#09070D]/98 backdrop-blur-xl max-h-[calc(100vh-4rem)] overflow-y-auto"
+            className="md:hidden overflow-hidden border-t border-[#8B5CF6]/25 bg-[#0A0A0F]/98 backdrop-blur-xl max-h-[calc(100vh-4rem)] overflow-y-auto"
           >
             <motion.div
               variants={drawerListVariants}
@@ -256,8 +253,8 @@ export function Navbar() {
                     onClick={(e) => handleSmoothNav(e, link.href)}
                     className={`flex items-center justify-between py-2.5 px-3 rounded-lg text-base font-medium transition-colors ${
                       isActive
-                        ? 'text-[#F5B942] bg-[#7C3AED]/18 border border-[#8B5CF6]/30 shadow-[0_0_16px_rgba(124,58,237,0.22)]'
-                        : 'text-[#D4D4D8] hover:text-white hover:bg-[#7C3AED]/10'
+                        ? 'text-[#F5D76E] bg-[#8B5CF6]/16 border border-[#8B5CF6]/35 shadow-[0_0_16px_rgba(139,92,246,0.22)]'
+                        : 'text-[#A1A1AA] hover:text-white hover:bg-[#8B5CF6]/10'
                     }`}
                   >
                     <span>{link.label}</span>
@@ -269,7 +266,7 @@ export function Navbar() {
                   <a
                     href={settings.navigation.ctaHref}
                     onClick={(e) => handleSmoothNav(e, settings.navigation.ctaHref)}
-                    className="btn-light-sweep flex items-center justify-center w-full py-2.5 px-4 text-sm font-semibold rounded-lg bg-[#F5B942] text-[#050505] hover:bg-[#EAB308] transition-colors"
+                    className="btn-light-sweep flex items-center justify-center w-full py-2.5 px-4 text-sm font-semibold rounded-lg bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] text-white border border-[#D4AF37]/30 shadow-[0_0_20px_rgba(139,92,246,0.35)] transition-all"
                   >
                     {settings.navigation.ctaLabel}
                   </a>

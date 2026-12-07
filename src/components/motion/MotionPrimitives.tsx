@@ -65,7 +65,6 @@ export function useSafeViewportReveal(
       return false;
     };
 
-    // Immediate synchronous check for elements already in/above viewport
     if (checkRect()) return;
 
     let observer: IntersectionObserver | null = null;
@@ -89,7 +88,6 @@ export function useSafeViewportReveal(
     };
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    // Safety fallback so content NEVER stays invisible if observer fails
     const timer = window.setTimeout(() => {
       setRevealed(true);
     }, fallbackMs);
@@ -105,7 +103,7 @@ export function useSafeViewportReveal(
 }
 
 /* -------------------------------------------------------------------------- */
-/*  1. Page Loader: Quick, lightweight studio reveal (never blocks content)   */
+/*  1. Page Loader: Quick, lightweight dark luxury reveal                     */
 /* -------------------------------------------------------------------------- */
 export function PageLoader() {
   const shouldReduceMotion = useReducedMotion();
@@ -150,24 +148,24 @@ export function PageLoader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35, ease: CINEMATIC_EASE }}
-          className="fixed inset-0 z-[100] bg-[#050505] flex flex-col items-center justify-center px-6 select-none pointer-events-none overflow-hidden"
+          className="fixed inset-0 z-[100] bg-[#050507] flex flex-col items-center justify-center px-6 select-none pointer-events-none overflow-hidden"
           aria-hidden="true"
         >
           <div className="relative flex flex-col items-center gap-4 w-full max-w-xs">
-            <div className="w-24 h-[2px] rounded-full bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#F5B942]" />
+            <div className="w-24 h-[2px] rounded-full bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D4AF37]" />
             <div className="font-display text-3xl sm:text-4xl font-bold tracking-[0.18em] text-white">
               SAHAL
             </div>
             <div className="w-full space-y-2">
               <div className="h-[2px] w-full rounded-full bg-white/[0.08] overflow-hidden">
                 <div
-                  className="h-full bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#F5B942] transition-transform duration-75 origin-left"
+                  className="h-full bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D4AF37] transition-transform duration-75 origin-left"
                   style={{ transform: `scaleX(${progress / 100})` }}
                 />
               </div>
-              <div className="flex items-center justify-between text-[11px] font-mono-tabular text-[#D4D4D8]">
-                <span className="text-[#8B5CF6]">Creative Studio</span>
-                <span className="text-[#F5B942]">{progress}%</span>
+              <div className="flex items-center justify-between text-[11px] font-mono-tabular text-[#A1A1AA]">
+                <span className="text-[#C084FC]">Creative Studio</span>
+                <span className="text-[#D4AF37]">{progress}%</span>
               </div>
             </div>
           </div>
@@ -178,7 +176,7 @@ export function PageLoader() {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  2. Scroll Progress Indicator (0% -> 100% Top Gradient Hairline)           */
+/*  2. Scroll Progress Indicator (0% -> 100% Top Purple/Gold Hairline)        */
 /* -------------------------------------------------------------------------- */
 export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
@@ -195,7 +193,7 @@ export function ScrollProgressBar() {
     >
       <motion.div
         style={{ scaleX, transformOrigin: 'left' }}
-        className="h-full w-full bg-gradient-to-r from-[#7C3AED] via-[#F5B942] to-[#8B5CF6]"
+        className="h-full w-full bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D4AF37]"
       />
     </div>
   );
@@ -283,16 +281,16 @@ export function CustomCursor() {
           opacity: visible ? 1 : 0,
           borderColor:
             mode === 'button'
-              ? 'rgba(245, 185, 66, 0.78)'
+              ? 'rgba(212, 175, 55, 0.78)'
               : mode === 'media'
-                ? 'rgba(139, 92, 246, 0.85)'
-                : 'rgba(139, 92, 246, 0.48)',
+                ? 'rgba(168, 85, 247, 0.85)'
+                : 'rgba(139, 92, 246, 0.5)',
           backgroundColor:
             mode === 'media'
-              ? 'rgba(9, 7, 13, 0.72)'
+              ? 'rgba(10, 10, 15, 0.78)'
               : mode === 'button'
-                ? 'rgba(245, 185, 66, 0.08)'
-                : 'rgba(124, 58, 237, 0.04)',
+                ? 'rgba(212, 175, 55, 0.08)'
+                : 'rgba(139, 92, 246, 0.05)',
         }}
         transition={{ duration: 0.16, ease: CINEMATIC_EASE }}
         className="fixed top-0 left-0 w-[68px] h-[68px] rounded-full border flex items-center justify-center will-change-transform"
@@ -368,7 +366,7 @@ export function MagneticWrapper({
 }
 
 /* -------------------------------------------------------------------------- */
-/*  5. Subtle 3D Tilt Card with Soft Spotlight & Optional Light Sweep         */
+/*  5. Subtle 3D Tilt Card with Soft Purple/Gold Spotlight & Light Sweep      */
 /* -------------------------------------------------------------------------- */
 export function TiltCard({
   children,
@@ -401,10 +399,10 @@ export function TiltCard({
 
   const spotlight = useMotionTemplate`radial-gradient(340px circle at ${glowX}% ${glowY}%, ${
     spotlightTone === 'gold'
-      ? 'rgba(245, 185, 66, 0.14), rgba(139, 92, 246, 0.06) 45%, transparent 74%'
+      ? 'rgba(212, 175, 55, 0.14), rgba(139, 92, 246, 0.08) 45%, transparent 74%'
       : spotlightTone === 'multi'
-        ? 'rgba(139, 92, 246, 0.16), rgba(245, 185, 66, 0.06) 48%, transparent 75%'
-        : 'rgba(139, 92, 246, 0.16), transparent 72%'
+        ? 'rgba(168, 85, 247, 0.16), rgba(212, 175, 55, 0.06) 48%, transparent 75%'
+        : 'rgba(139, 92, 246, 0.18), transparent 72%'
   })`;
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -521,45 +519,58 @@ export function ImageReveal({
 }
 
 /* -------------------------------------------------------------------------- */
-/*  7. Word-by-Word Heading Reveal (Guaranteed visible, no stuck blur)        */
+/*  7. Word-by-Word Heading Reveal with Optional Purple/Gold Highlight Words  */
 /* -------------------------------------------------------------------------- */
 export function RevealHeading({
   text,
   className = '',
   delay = 0,
+  highlightWords = [],
+  highlightTone = 'purple',
 }: {
   text: string;
   className?: string;
   delay?: number;
+  highlightWords?: string[];
+  highlightTone?: 'purple' | 'gold';
 }) {
   const ref = useRef<HTMLHeadingElement | null>(null);
   const revealed = useSafeViewportReveal(ref);
   const shouldReduceMotion = useReducedMotion();
   const words = text.split(' ');
+  const highlightSet = new Set(highlightWords.map((w) => w.toLowerCase()));
+  const highlightClass =
+    highlightTone === 'gold'
+      ? 'bg-gradient-to-r from-[#D4AF37] to-[#F5D76E] bg-clip-text text-transparent'
+      : 'bg-gradient-to-r from-[#C084FC] to-[#8B5CF6] bg-clip-text text-transparent';
 
   return (
     <h2 ref={ref} className={className}>
-      {words.map((word, i) => (
-        <motion.span
-          key={`${word}-${i}`}
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16, filter: 'blur(4px)' }}
-          animate={revealed ? { opacity: 1, y: 0, filter: 'blur(0px)' } : undefined}
-          transition={{
-            duration: 0.42,
-            delay: delay + i * 0.04,
-            ease: CINEMATIC_EASE,
-          }}
-          className="inline-block mr-[0.26em] last:mr-0"
-        >
-          {word}
-        </motion.span>
-      ))}
+      {words.map((word, i) => {
+        const clean = word.replace(/[.,!?]/g, '').toLowerCase();
+        const isHighlighted = highlightSet.has(clean);
+        return (
+          <motion.span
+            key={`${word}-${i}`}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16, filter: 'blur(4px)' }}
+            animate={revealed ? { opacity: 1, y: 0, filter: 'blur(0px)' } : undefined}
+            transition={{
+              duration: 0.42,
+              delay: delay + i * 0.04,
+              ease: CINEMATIC_EASE,
+            }}
+            className={`inline-block mr-[0.26em] last:mr-0 ${isHighlighted ? highlightClass : ''}`}
+          >
+            {word}
+          </motion.span>
+        );
+      })}
     </h2>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/*  8. Expanding Gradient Section Accent Line                                 */
+/*  8. Expanding Purple / Gold Luxury Section Accent Line                     */
 /* -------------------------------------------------------------------------- */
 export function ExpandingGoldLine({
   className = 'w-16',
@@ -576,10 +587,10 @@ export function ExpandingGoldLine({
 
   const gradientClass =
     tone === 'aurora'
-      ? 'bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#F5B942]'
+      ? 'bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D4AF37]'
       : tone === 'purple'
-        ? 'bg-gradient-to-r from-[#7C3AED] via-[#8B5CF6] to-[#F5B942]/75'
-        : 'bg-gradient-to-r from-[#F5B942] via-[#EAB308] to-[#8B5CF6]/70';
+        ? 'bg-gradient-to-r from-[#8B5CF6] via-[#C084FC] to-[#D4AF37]/80'
+        : 'bg-gradient-to-r from-[#D4AF37] via-[#F5D76E] to-[#8B5CF6]/70';
 
   return (
     <motion.div
@@ -602,7 +613,7 @@ export function SectionTransitionGlow() {
       aria-hidden="true"
       className="relative h-px w-full overflow-hidden pointer-events-none"
     >
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#8B5CF6]/30 to-transparent" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#8B5CF6]/35 via-[#D4AF37]/20 to-transparent" />
     </div>
   );
 }

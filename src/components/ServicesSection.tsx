@@ -54,20 +54,20 @@ function ServiceCard({
         hoverScale={1.015}
         showLightSweep
         spotlightTone="multi"
-        className="group relative h-full glass-surface rounded-2xl p-7 flex flex-col justify-between gap-6 overflow-hidden transition-all duration-300 hover:border-[#EC4899]/55 hover:shadow-[0_24px_60px_-16px_rgba(124,58,237,0.44),0_0_28px_rgba(236,72,153,0.18),0_0_18px_rgba(6,182,212,0.16)]"
+        className="group relative h-full glass-surface rounded-2xl p-7 flex flex-col justify-between gap-6 overflow-hidden transition-all duration-300 hover:border-[#A855F7]/60 hover:shadow-[0_24px_60px_-16px_rgba(139,92,246,0.44),0_0_26px_rgba(168,85,247,0.2)]"
       >
-        {/* Animated multi-hue top border highlight on hover */}
+        {/* Animated purple-to-gold top border highlight on hover */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-[#7C3AED] via-[#EC4899] via-[#06B6D4] to-[#F5B942] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out pointer-events-none"
+          className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D4AF37] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500 ease-out pointer-events-none"
         />
 
         <div className="relative z-10 space-y-5">
           <div className="flex items-center justify-between gap-4 relative">
-            {/* Soft Glow Orb behind Icon on Hover */}
+            {/* Soft Purple/Gold Glow Orb behind Icon on Hover */}
             <div
               aria-hidden="true"
-              className="absolute -left-2 -top-2 w-16 h-16 rounded-full bg-gradient-to-tr from-[#7C3AED]/45 via-[#EC4899]/35 to-[#06B6D4]/40 blur-xl opacity-0 group-hover:opacity-100 group-hover:scale-125 transition-all duration-500 ease-out pointer-events-none"
+              className="absolute -left-2 -top-2 w-16 h-16 rounded-full bg-gradient-to-tr from-[#8B5CF6]/45 via-[#A855F7]/35 to-[#D4AF37]/25 blur-xl opacity-0 group-hover:opacity-100 group-hover:scale-125 transition-all duration-500 ease-out pointer-events-none"
             />
 
             {/* Independent Icon Entrance Animation */}
@@ -83,33 +83,33 @@ function ServiceCard({
                 delay: staggerDelay + 0.12,
                 ease: CINEMATIC_EASE,
               }}
-              className="relative z-10 w-12 h-12 rounded-xl bg-[#7C3AED]/14 border border-[#8B5CF6]/35 shadow-[0_0_24px_rgba(124,58,237,0.24)] flex items-center justify-center text-[#F5B942] transition-all duration-300 ease-out group-hover:scale-110 group-hover:rotate-6 group-hover:text-white group-hover:bg-gradient-to-br group-hover:from-[#7C3AED]/45 group-hover:to-[#EC4899]/35 group-hover:border-[#EC4899]/65 group-hover:shadow-[0_0_32px_rgba(236,72,153,0.4)]"
+              className="relative z-10 w-12 h-12 rounded-xl bg-[#8B5CF6]/14 border border-[#8B5CF6]/35 shadow-[0_0_24px_rgba(139,92,246,0.22)] flex items-center justify-center text-[#D4AF37] transition-all duration-300 ease-out group-hover:scale-110 group-hover:rotate-6 group-hover:text-white group-hover:bg-gradient-to-br group-hover:from-[#8B5CF6]/45 group-hover:to-[#A855F7]/35 group-hover:border-[#A855F7]/70 group-hover:shadow-[0_0_32px_rgba(168,85,247,0.4)]"
             >
               <PortfolioIcon name={service.iconName} className="w-5 h-5" />
             </motion.div>
 
-            <span className="font-display text-2xl sm:text-3xl font-bold tabular-nums text-[#8B5CF6]/45 group-hover:text-[#F5B942] group-hover:drop-shadow-[0_0_12px_rgba(245,185,66,0.55)] transition-all duration-300">
+            <span className="font-display text-2xl sm:text-3xl font-bold tabular-nums text-[#8B5CF6]/45 group-hover:text-[#D4AF37] group-hover:drop-shadow-[0_0_12px_rgba(212,175,55,0.5)] transition-all duration-300">
               {String(index + 1).padStart(2, '0')}
             </span>
           </div>
 
-          {/* Expanding Accent Bar */}
-          <div className="h-[2px] w-10 group-hover:w-full rounded-full bg-gradient-to-r from-[#F5B942] via-[#EC4899] to-[#06B6D4] transition-all duration-500 ease-out" />
+          {/* Expanding Purple-to-Gold Accent Bar */}
+          <div className="h-[2px] w-10 group-hover:w-full rounded-full bg-gradient-to-r from-[#D4AF37] via-[#8B5CF6] to-[#A855F7] transition-all duration-500 ease-out" />
 
           <div className="space-y-2.5">
-            <h3 className="font-display text-xl font-semibold text-white group-hover:text-[#F5B942] transition-colors duration-200">
+            <h3 className="font-display text-xl font-semibold text-white group-hover:text-[#F5D76E] transition-colors duration-200">
               {service.title}
             </h3>
-            <p className="text-sm text-[#D4D4D8] leading-relaxed transition-transform duration-300 ease-out group-hover:-translate-y-1">
+            <p className="text-sm text-[#A1A1AA] leading-relaxed transition-transform duration-300 ease-out group-hover:-translate-y-1">
               {service.description}
             </p>
           </div>
         </div>
 
         {service.deliverables && (
-          <div className="relative z-10 pt-4 border-t border-[#8B5CF6]/18 flex items-center justify-between gap-3 text-xs text-[#D4D4D8]">
+          <div className="relative z-10 pt-4 border-t border-white/[0.08] flex items-center justify-between gap-3 text-xs text-[#A1A1AA]">
             <span className="truncate">{service.deliverables}</span>
-            <ArrowUpRight className="w-4 h-4 text-[#D4D4D8]/60 shrink-0 transition-all duration-200 group-hover:translate-x-1.5 group-hover:-translate-y-0.5 group-hover:text-[#F5B942]" />
+            <ArrowUpRight className="w-4 h-4 text-[#A1A1AA]/70 shrink-0 transition-all duration-200 group-hover:translate-x-1.5 group-hover:-translate-y-0.5 group-hover:text-[#D4AF37]" />
           </div>
         )}
       </TiltCard>
@@ -124,15 +124,15 @@ export function ServicesSection() {
   const headerRevealed = useSafeViewportReveal(headerRef);
 
   return (
-    <section id="services" className="relative py-16 sm:py-24 bg-[#09070D]/85 overflow-hidden">
-      {/* Subtle multi-hue studio lighting */}
+    <section id="services" className="relative py-16 sm:py-24 bg-[#0A0A0F] overflow-hidden">
+      {/* Subtle electric purple studio lighting */}
       <div
         aria-hidden="true"
-        className="absolute top-16 right-[10%] w-80 h-80 rounded-full bg-gradient-to-tr from-[#7C3AED]/12 via-[#EC4899]/8 to-[#3B82F6]/10 blur-[90px] sm:blur-[110px] pointer-events-none"
+        className="absolute top-16 right-[10%] w-80 h-80 rounded-full bg-gradient-to-tr from-[#8B5CF6]/12 via-[#A855F7]/8 to-transparent blur-[90px] sm:blur-[110px] pointer-events-none"
       />
       <div
         aria-hidden="true"
-        className="hidden sm:block absolute bottom-12 left-[8%] w-72 h-72 rounded-full bg-[#06B6D4]/[0.06] blur-[100px] pointer-events-none"
+        className="hidden sm:block absolute bottom-12 left-[8%] w-72 h-72 rounded-full bg-[#D4AF37]/[0.045] blur-[100px] pointer-events-none"
       />
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
@@ -141,12 +141,14 @@ export function ServicesSection() {
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
             animate={headerRevealed ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.42, ease: CINEMATIC_EASE }}
-            className="text-sm font-semibold text-[#F5B942]"
+            className="text-sm font-semibold text-[#D4AF37]"
           >
             Services
           </motion.p>
           <RevealHeading
             text="Tailored creative solutions from concept to launch"
+            highlightWords={['concept', 'launch']}
+            highlightTone="gold"
             className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white text-balance"
           />
           <ExpandingGoldLine className="w-20" delay={0.14} tone="aurora" />
@@ -154,7 +156,7 @@ export function ServicesSection() {
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
             animate={headerRevealed ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 0.46, delay: 0.12, ease: CINEMATIC_EASE }}
-            className="text-sm sm:text-base text-[#D4D4D8] max-w-xl leading-relaxed"
+            className="text-sm sm:text-base text-[#A1A1AA] max-w-xl leading-relaxed"
           >
             Structured production workflows designed for creators, brands, and teams seeking reliable quality.
           </motion.p>

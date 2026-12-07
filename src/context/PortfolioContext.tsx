@@ -177,15 +177,39 @@ function mergeSettings(raw?: Record<string, unknown> | null): SiteSettings {
         animations.speed === 'slow' || animations.speed === 'snappy' ? animations.speed : 'normal',
     },
     theme: {
-      bgPrimary: String(theme.bgPrimary ?? DEFAULT_SETTINGS.theme.bgPrimary),
-      bgSecondary: String(theme.bgSecondary ?? DEFAULT_SETTINGS.theme.bgSecondary),
-      cardSurface: String(theme.cardSurface ?? DEFAULT_SETTINGS.theme.cardSurface),
-      purpleAccent: String(theme.purpleAccent ?? DEFAULT_SETTINGS.theme.purpleAccent),
-      purpleGlow: String(theme.purpleGlow ?? DEFAULT_SETTINGS.theme.purpleGlow),
-      goldAccent: String(theme.goldAccent ?? DEFAULT_SETTINGS.theme.goldAccent),
-      goldHover: String(theme.goldHover ?? DEFAULT_SETTINGS.theme.goldHover),
+      bgPrimary:
+        !theme.bgPrimary || theme.bgPrimary.toUpperCase() === '#050505'
+          ? DEFAULT_SETTINGS.theme.bgPrimary
+          : String(theme.bgPrimary),
+      bgSecondary:
+        !theme.bgSecondary || theme.bgSecondary.toUpperCase() === '#09070D'
+          ? DEFAULT_SETTINGS.theme.bgSecondary
+          : String(theme.bgSecondary),
+      cardSurface:
+        !theme.cardSurface || theme.cardSurface.toUpperCase() === '#101014'
+          ? DEFAULT_SETTINGS.theme.cardSurface
+          : String(theme.cardSurface),
+      purpleAccent:
+        !theme.purpleAccent || theme.purpleAccent.toUpperCase() === '#7C3AED'
+          ? DEFAULT_SETTINGS.theme.purpleAccent
+          : String(theme.purpleAccent),
+      purpleGlow:
+        !theme.purpleGlow || theme.purpleGlow.toUpperCase() === '#8B5CF6'
+          ? DEFAULT_SETTINGS.theme.purpleGlow
+          : String(theme.purpleGlow),
+      goldAccent:
+        !theme.goldAccent || theme.goldAccent.toUpperCase() === '#F5B942'
+          ? DEFAULT_SETTINGS.theme.goldAccent
+          : String(theme.goldAccent),
+      goldHover:
+        !theme.goldHover || theme.goldHover.toUpperCase() === '#EAB308'
+          ? DEFAULT_SETTINGS.theme.goldHover
+          : String(theme.goldHover),
       textPrimary: String(theme.textPrimary ?? DEFAULT_SETTINGS.theme.textPrimary),
-      textMuted: String(theme.textMuted ?? DEFAULT_SETTINGS.theme.textMuted),
+      textMuted:
+        !theme.textMuted || theme.textMuted.toUpperCase() === '#D4D4D8'
+          ? DEFAULT_SETTINGS.theme.textMuted
+          : String(theme.textMuted),
     },
     navigation: {
       ctaLabel: String(navigation.ctaLabel ?? DEFAULT_SETTINGS.navigation.ctaLabel),

@@ -21,17 +21,17 @@ import {
 const HERO_SAHAL_PORTRAIT = '/assets/aistudio/image__5__a3c04089.png';
 
 const HERO_PARTICLES = [
-  { id: 1, left: '14%', top: '22%', size: 3, duration: 9, delay: 0.3, tone: 'violet' },
-  { id: 2, left: '48%', top: '68%', size: 2.5, duration: 10.5, delay: 0.8, tone: 'cyan' },
+  { id: 1, left: '14%', top: '22%', size: 3, duration: 9, delay: 0.3, tone: 'purple' },
+  { id: 2, left: '48%', top: '68%', size: 2.5, duration: 10.5, delay: 0.8, tone: 'softPurple' },
   { id: 3, left: '75%', top: '20%', size: 2, duration: 11.5, delay: 1.4, tone: 'gold' },
-  { id: 4, left: '88%', top: '64%', size: 3, duration: 9.8, delay: 0.6, tone: 'pink' },
+  { id: 4, left: '88%', top: '64%', size: 3, duration: 9.8, delay: 0.6, tone: 'brightPurple' },
 ];
 
 const HERO_PARTICLE_COLORS: Record<string, string> = {
-  violet: 'bg-[#8B5CF6]/55 shadow-[0_0_10px_rgba(139,92,246,0.65)]',
-  cyan: 'bg-[#06B6D4]/50 shadow-[0_0_10px_rgba(6,182,212,0.55)]',
-  pink: 'bg-[#EC4899]/50 shadow-[0_0_10px_rgba(236,72,153,0.55)]',
-  gold: 'bg-[#F5B942]/55 shadow-[0_0_10px_rgba(245,185,66,0.6)]',
+  purple: 'bg-[#8B5CF6]/60 shadow-[0_0_10px_rgba(139,92,246,0.7)]',
+  brightPurple: 'bg-[#A855F7]/55 shadow-[0_0_10px_rgba(168,85,247,0.65)]',
+  softPurple: 'bg-[#C084FC]/50 shadow-[0_0_10px_rgba(192,132,252,0.55)]',
+  gold: 'bg-[#D4AF37]/55 shadow-[0_0_10px_rgba(212,175,55,0.6)]',
 };
 
 const MARQUEE_ITEMS = [
@@ -77,7 +77,6 @@ function AnimatedStatValue({
       const startTime = performance.now();
       const step = (now: number) => {
         const progress = Math.min(1, (now - startTime) / duration);
-        // Smooth ease-out cubic without overshoot or bounce
         const eased = 1 - Math.pow(1 - progress, 3);
         setDisplayNum(Math.round(eased * targetNumber));
         if (progress < 1) {
@@ -116,7 +115,6 @@ export function HeroSection() {
   const statsRef = useRef<HTMLDivElement | null>(null);
   const statsRevealed = useSafeViewportReveal(statsRef, { threshold: 0.05 });
 
-  // Scroll parallax depth across background glow, text, and photo
   const { scrollYProgress } = useScroll({
     target: heroContainerRef,
     offset: ['start start', 'end start'],
@@ -136,9 +134,8 @@ export function HeroSection() {
   const smoothCursorX = useSpring(cursorPxX, { stiffness: 140, damping: 26 });
   const smoothCursorY = useSpring(cursorPxY, { stiffness: 140, damping: 26 });
 
-  const cursorGlow = useMotionTemplate`radial-gradient(380px circle at ${smoothCursorX}% ${smoothCursorY}%, rgba(139, 92, 246, 0.12), rgba(236, 72, 153, 0.04) 45%, transparent 72%)`;
+  const cursorGlow = useMotionTemplate`radial-gradient(380px circle at ${smoothCursorX}% ${smoothCursorY}%, rgba(139, 92, 246, 0.14), rgba(168, 85, 247, 0.05) 45%, transparent 72%)`;
 
-  // Subtle 2-5px decorative & photo mouse parallax
   const orbMouseX = useTransform(smoothNormX, [-0.5, 0.5], [-5, 5]);
   const orbMouseY = useTransform(smoothNormY, [-0.5, 0.5], [-4, 4]);
   const bgImageMouseX = useTransform(smoothNormX, [-0.5, 0.5], [-4, 4]);
@@ -146,7 +143,6 @@ export function HeroSection() {
   const photoMouseX = useTransform(smoothNormX, [-0.5, 0.5], [5, -5]);
   const photoMouseY = useTransform(smoothNormY, [-0.5, 0.5], [4, -4]);
 
-  // Photo hover 3D tilt (strictly max 2 degrees, desktop fine pointer only)
   const photoTiltX = useMotionValue(0);
   const photoTiltY = useMotionValue(0);
   const smoothPhotoTiltX = useSpring(photoTiltX, { stiffness: 180, damping: 24 });
@@ -194,14 +190,18 @@ export function HeroSection() {
     { value: 'Multi-Discipline', label: 'Video · Design · Posters · Web', highlight: true },
   ];
 
+  // Subtle gold/purple accent on the closing phrase of tagline while keeping exact copy
+  const taglineParts = profile.tagline.split('Powerful Results.');
+  const hasPowerfulResults = taglineParts.length === 2;
+
   return (
     <section
       id="top"
       onMouseMove={handleHeroMouseMove}
       onMouseLeave={handleHeroMouseLeave}
-      className="relative pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20 overflow-hidden bg-[#050505]"
+      className="relative pt-6 pb-12 sm:pt-8 sm:pb-16 lg:pt-10 lg:pb-20 overflow-hidden bg-[#050507]"
     >
-      {/* 0.2s Subtle Purple / Violet / Magenta / Gold Ambient Orbs (Extremely Slow Drift) */}
+      {/* 0.2s Subtle Electric Purple & Luxury Gold Ambient Orbs */}
       <motion.div
         aria-hidden="true"
         initial={shouldReduceMotion ? { opacity: 0.7 } : { opacity: 0 }}
@@ -222,7 +222,7 @@ export function HeroSection() {
         style={{
           y: parallaxEnabled ? bgParallaxY : 0,
         }}
-        className="hidden sm:block absolute top-4 right-[8%] w-[380px] h-[380px] rounded-full bg-gradient-to-tr from-[#7C3AED]/18 via-[#8B5CF6]/12 to-[#EC4899]/10 blur-[95px] pointer-events-none"
+        className="hidden sm:block absolute top-4 right-[8%] w-[380px] h-[380px] rounded-full bg-gradient-to-tr from-[#8B5CF6]/18 via-[#A855F7]/12 to-[#C084FC]/8 blur-[95px] pointer-events-none"
       />
       <motion.div
         aria-hidden="true"
@@ -241,7 +241,7 @@ export function HeroSection() {
           x: { duration: 26, repeat: Infinity, ease: 'easeInOut' },
           y: { duration: 26, repeat: Infinity, ease: 'easeInOut' },
         }}
-        className="absolute bottom-24 left-[6%] w-52 sm:w-72 h-52 sm:h-72 rounded-full bg-gradient-to-tr from-[#F5B942]/[0.07] via-[#7C3AED]/[0.08] to-transparent blur-[70px] sm:blur-[95px] pointer-events-none"
+        className="absolute bottom-24 left-[6%] w-52 sm:w-72 h-52 sm:h-72 rounded-full bg-gradient-to-tr from-[#D4AF37]/[0.07] via-[#8B5CF6]/[0.08] to-transparent blur-[70px] sm:blur-[95px] pointer-events-none"
       />
 
       <div ref={heroContainerRef} className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
@@ -250,15 +250,15 @@ export function HeroSection() {
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.55, delay: 0, ease: CINEMATIC_EASE }}
-          className="relative w-full min-h-[540px] lg:min-h-[630px] rounded-3xl overflow-hidden border border-[#8B5CF6]/25 bg-[#09070D] shadow-[0_32px_100px_rgba(0,0,0,0.9),0_0_75px_rgba(124,58,237,0.18)]"
+          className="relative w-full min-h-[540px] lg:min-h-[630px] rounded-3xl overflow-hidden border border-[#8B5CF6]/25 bg-[#0A0A0F] shadow-[0_32px_100px_rgba(0,0,0,0.92),0_0_80px_rgba(139,92,246,0.16)]"
         >
-          {/* Top Subtle Multi-Hue Edge Highlight */}
+          {/* Top Subtle Purple & Gold Edge Highlight */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#7C3AED]/50 via-[#EC4899]/40 via-[#06B6D4]/35 to-[#F5B942]/45 z-20"
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-[#8B5CF6]/60 via-[#A855F7]/50 to-[#D4AF37]/50 z-20"
           />
 
-          {/* Desktop-only subtle cursor-follow soft purple glow inside Hero */}
+          {/* Desktop-only subtle cursor-follow purple glow inside Hero */}
           {isDesktopPointer && !shouldReduceMotion && (
             <motion.div
               aria-hidden="true"
@@ -271,8 +271,8 @@ export function HeroSection() {
 
           {/* 0.0s Hero Atmospheric Backdrop */}
           <motion.div
-            initial={shouldReduceMotion ? { opacity: 0.72 } : { opacity: 0 }}
-            animate={{ opacity: 0.72 }}
+            initial={shouldReduceMotion ? { opacity: 0.65 } : { opacity: 0 }}
+            animate={{ opacity: 0.65 }}
             transition={{ duration: 0.7, delay: 0, ease: 'easeOut' }}
             style={{
               x: isDesktopPointer && !shouldReduceMotion ? bgImageMouseX : 0,
@@ -289,7 +289,7 @@ export function HeroSection() {
             />
           </motion.div>
 
-          {/* 0.2s Three Restrained Interior Ambient Gradient Orbs (Violet behind text, Purple behind photo, Gold near buttons) */}
+          {/* 0.2s Restrained Interior Ambient Gradient Orbs (Purple behind text & photo, subtle Gold near CTA) */}
           <motion.div
             aria-hidden="true"
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
@@ -307,7 +307,7 @@ export function HeroSection() {
               x: isDesktopPointer && !shouldReduceMotion ? orbMouseX : 0,
               y: isDesktopPointer && !shouldReduceMotion ? orbMouseY : 0,
             }}
-            className="absolute top-[14%] left-[6%] w-56 sm:w-80 h-56 sm:h-80 rounded-full bg-gradient-to-br from-[#7C3AED]/18 via-[#8B5CF6]/10 to-transparent blur-[60px] sm:blur-[90px] pointer-events-none"
+            className="absolute top-[14%] left-[6%] w-56 sm:w-80 h-56 sm:h-80 rounded-full bg-gradient-to-br from-[#8B5CF6]/18 via-[#A855F7]/10 to-transparent blur-[60px] sm:blur-[90px] pointer-events-none"
           />
 
           <motion.div
@@ -323,7 +323,7 @@ export function HeroSection() {
               x: { duration: 25, repeat: Infinity, ease: 'easeInOut' },
               y: { duration: 25, repeat: Infinity, ease: 'easeInOut' },
             }}
-            className="hidden sm:block absolute bottom-[14%] left-[18%] w-52 h-40 rounded-full bg-gradient-to-tr from-[#F5B942]/12 via-[#EC4899]/8 to-transparent blur-[70px] pointer-events-none"
+            className="hidden sm:block absolute bottom-[14%] left-[18%] w-52 h-40 rounded-full bg-gradient-to-tr from-[#D4AF37]/12 via-[#8B5CF6]/8 to-transparent blur-[70px] pointer-events-none"
           />
 
           <motion.div
@@ -339,10 +339,10 @@ export function HeroSection() {
               x: { duration: 24, repeat: Infinity, ease: 'easeInOut' },
               y: { duration: 24, repeat: Infinity, ease: 'easeInOut' },
             }}
-            className="absolute top-[18%] right-[10%] w-52 sm:w-80 h-52 sm:h-80 rounded-full bg-gradient-to-tr from-[#7C3AED]/20 via-[#EC4899]/10 to-[#8B5CF6]/12 blur-[65px] sm:blur-[95px] pointer-events-none"
+            className="absolute top-[18%] right-[10%] w-52 sm:w-80 h-52 sm:h-80 rounded-full bg-gradient-to-tr from-[#8B5CF6]/20 via-[#A855F7]/12 to-[#C084FC]/10 blur-[65px] sm:blur-[95px] pointer-events-none"
           />
 
-          {/* Subtle Decorative Light Arcs (Desktop only) */}
+          {/* Subtle Decorative Purple-to-Gold Light Arc (Desktop only) */}
           <svg
             aria-hidden="true"
             viewBox="0 0 1200 700"
@@ -351,23 +351,23 @@ export function HeroSection() {
           >
             <motion.path
               d="M 480 680 Q 740 420 1180 180"
-              stroke="url(#heroAuroraArc1)"
+              stroke="url(#heroLuxuryArc1)"
               strokeWidth="1.25"
               initial={{ pathLength: 0, opacity: 0 }}
               animate={{ pathLength: 1, opacity: [0.3, 0.72, 0.3] }}
               transition={{ duration: 8, delay: 0.25, repeat: Infinity, ease: 'easeInOut' }}
             />
             <defs>
-              <linearGradient id="heroAuroraArc1" x1="480" y1="680" x2="1180" y2="180" gradientUnits="userSpaceOnUse">
-                <stop stopColor="#7C3AED" stopOpacity="0" />
-                <stop offset="0.35" stopColor="#EC4899" stopOpacity="0.75" />
-                <stop offset="0.68" stopColor="#8B5CF6" stopOpacity="0.8" />
-                <stop offset="1" stopColor="#F5B942" stopOpacity="0.45" />
+              <linearGradient id="heroLuxuryArc1" x1="480" y1="680" x2="1180" y2="180" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#8B5CF6" stopOpacity="0" />
+                <stop offset="0.38" stopColor="#A855F7" stopOpacity="0.75" />
+                <stop offset="0.72" stopColor="#C084FC" stopOpacity="0.75" />
+                <stop offset="1" stopColor="#D4AF37" stopOpacity="0.5" />
               </linearGradient>
             </defs>
           </svg>
 
-          {/* Subtle Floating Particles (Desktop / Tablet only) */}
+          {/* Subtle Floating Purple & Gold Particles */}
           {settings.animations.enableAmbientParticles && !shouldReduceMotion && (
             <div aria-hidden="true" className="hidden sm:block absolute inset-0 pointer-events-none overflow-hidden">
               {HERO_PARTICLES.map((p) => (
@@ -382,37 +382,37 @@ export function HeroSection() {
             </div>
           )}
 
-          {/* Dark Vignette Scrims Keeping Left Copy High-Contrast */}
+          {/* Deep Dark Vignette Scrims Keeping Left Copy High-Contrast */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#050505]/95 via-[#050505]/74 to-[#09070D]/32 pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-r from-[#050507]/96 via-[#050507]/76 to-[#0A0A0F]/34 pointer-events-none"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505]/50 pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-t from-[#050507] via-transparent to-[#050507]/55 pointer-events-none"
           />
 
           {/* Main Split Container */}
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-10 min-h-[540px] lg:min-h-[630px]">
-            {/* LEFT SIDE: Sequenced Typography & Buttons (Scroll parallax moves slightly upward) */}
+            {/* LEFT SIDE: Sequenced Typography & Buttons */}
             <motion.div
               style={{
                 y: parallaxEnabled ? textParallaxY : 0,
               }}
               className="lg:col-span-6 space-y-6"
             >
-              {/* 0.5s → "Creative Digital Professional" */}
+              {/* 0.5s → Gold Kicker Label */}
               <motion.p
                 initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.42, delay: 0.5, ease: CINEMATIC_EASE }}
-                className="text-xs sm:text-sm font-semibold text-[#F5B942] tracking-wide"
+                className="text-xs sm:text-sm font-semibold text-[#D4AF37] tracking-wide drop-shadow-[0_0_16px_rgba(212,175,55,0.28)]"
               >
                 {profile.heroSubtitle}
               </motion.p>
 
               <div className="space-y-4">
-                {/* 0.7s → "SAHAL" Premium Reveal (y: 35px, blur(8px) -> sharp, zero bounce) */}
+                {/* 0.7s → "SAHAL" Premium Reveal */}
                 <motion.h1
                   initial={
                     shouldReduceMotion
@@ -421,12 +421,12 @@ export function HeroSection() {
                   }
                   animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                   transition={{ duration: 0.55, delay: 0.7, ease: CINEMATIC_EASE }}
-                  className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.02] text-balance drop-shadow-[0_6px_28px_rgba(0,0,0,0.75)]"
+                  className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.02] text-balance drop-shadow-[0_6px_30px_rgba(139,92,246,0.28)]"
                 >
                   {profile.heroTitle}
                 </motion.h1>
 
-                {/* 0.9s → Main Tagline Underneath */}
+                {/* 0.9s → Main Tagline with Subtle Gold Highlight */}
                 <motion.p
                   initial={
                     shouldReduceMotion
@@ -437,11 +437,21 @@ export function HeroSection() {
                   transition={{ duration: 0.48, delay: 0.9, ease: CINEMATIC_EASE }}
                   className="font-display text-xl sm:text-2xl lg:text-[1.72rem] font-medium text-white/95 leading-snug text-balance max-w-xl"
                 >
-                  {profile.tagline}
+                  {hasPowerfulResults ? (
+                    <>
+                      {taglineParts[0]}
+                      <span className="bg-gradient-to-r from-[#D4AF37] to-[#F5D76E] bg-clip-text text-transparent">
+                        Powerful Results.
+                      </span>
+                      {taglineParts[1]}
+                    </>
+                  ) : (
+                    profile.tagline
+                  )}
                 </motion.p>
               </div>
 
-              {/* 1.1s → Description (Whole block fade + subtle upward + small blur-to-sharp) */}
+              {/* 1.1s → Description */}
               <motion.p
                 initial={
                   shouldReduceMotion
@@ -450,12 +460,12 @@ export function HeroSection() {
                 }
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 transition={{ duration: 0.45, delay: 1.1, ease: CINEMATIC_EASE }}
-                className="text-sm sm:text-base text-[#D4D4D8] leading-relaxed max-w-lg tracking-[0.01em]"
+                className="text-sm sm:text-base text-[#A1A1AA] leading-relaxed max-w-lg tracking-[0.01em]"
               >
                 {profile.heroIntro}
               </motion.p>
 
-              {/* 1.3s → Staggered CTA Buttons (scale 1.03, y: -2, glow + light sweep, tap press) */}
+              {/* 1.3s → Primary Purple Gradient CTA & Secondary Glass CTA */}
               <div className="pt-2 flex flex-wrap items-center gap-3.5">
                 <motion.div
                   initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
@@ -468,10 +478,10 @@ export function HeroSection() {
                       whileHover={shouldReduceMotion ? undefined : { scale: 1.03, y: -2 }}
                       whileTap={shouldReduceMotion ? undefined : { scale: 0.97, y: 0 }}
                       transition={{ duration: 0.2, ease: CINEMATIC_EASE }}
-                      className="btn-light-sweep group inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold rounded-xl bg-[#F5B942] text-[#050505] hover:bg-[#EAB308] hover:shadow-[0_10px_28px_-6px_rgba(245,185,66,0.52)] focus-visible:outline-2 focus-visible:outline-white transition-all duration-200 whitespace-nowrap shrink-0"
+                      className="btn-light-sweep group inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] text-white border border-[#D4AF37]/30 shadow-[0_8px_28px_-4px_rgba(139,92,246,0.46),0_0_16px_rgba(212,175,55,0.16)] hover:shadow-[0_14px_36px_-4px_rgba(168,85,247,0.62),0_0_20px_rgba(212,175,55,0.28)] focus-visible:outline-2 focus-visible:outline-[#D4AF37] transition-all duration-200 whitespace-nowrap shrink-0"
                     >
                       {settings.home.primaryCtaLabel}
-                      <ArrowDownRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+                      <ArrowDownRight className="w-4 h-4 text-[#F5D76E] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
                     </motion.a>
                   </MagneticWrapper>
                 </motion.div>
@@ -487,10 +497,10 @@ export function HeroSection() {
                       whileHover={shouldReduceMotion ? undefined : { scale: 1.03, y: -2 }}
                       whileTap={shouldReduceMotion ? undefined : { scale: 0.97, y: 0 }}
                       transition={{ duration: 0.2, ease: CINEMATIC_EASE }}
-                      className="btn-light-sweep group inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold rounded-xl bg-[#050505]/80 backdrop-blur-md border border-[#8B5CF6]/50 text-white hover:bg-[#7C3AED]/18 hover:border-[#8B5CF6]/80 hover:shadow-[0_10px_26px_-6px_rgba(124,58,237,0.38)] focus-visible:outline-2 focus-visible:outline-[#F5B942] transition-all duration-200 whitespace-nowrap shrink-0"
+                      className="btn-light-sweep group inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold rounded-xl bg-[#0A0A0F]/75 backdrop-blur-md border border-[#8B5CF6]/45 text-white hover:bg-[#8B5CF6]/15 hover:border-[#D4AF37]/65 hover:shadow-[0_10px_28px_-6px_rgba(139,92,246,0.38)] focus-visible:outline-2 focus-visible:outline-[#D4AF37] transition-all duration-200 whitespace-nowrap shrink-0"
                     >
                       {settings.home.secondaryCtaLabel}
-                      <ArrowUpRight className="w-4 h-4 text-[#D4D4D8] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F5B942]" />
+                      <ArrowUpRight className="w-4 h-4 text-[#A1A1AA] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F5D76E]" />
                     </motion.a>
                   </MagneticWrapper>
                 </motion.div>
@@ -501,15 +511,15 @@ export function HeroSection() {
                 initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.38, delay: 1.5, ease: CINEMATIC_EASE }}
-                className="pt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#D4D4D8]"
+                className="pt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#A1A1AA]"
               >
                 <span className="text-white font-medium">{profile.availability}</span>
-                <span aria-hidden="true" className="text-[#8B5CF6]">·</span>
+                <span aria-hidden="true" className="text-[#D4AF37]">·</span>
                 <span>{profile.location}</span>
               </motion.div>
             </motion.div>
 
-            {/* RIGHT SIDE: Main Visual Focus — Preserved SAHAL Portrait */}
+            {/* RIGHT SIDE: Main Visual Focus — Preserved SAHAL Portrait with Purple Rim + Gold Highlights */}
             <div className="lg:col-span-6 relative flex items-center justify-center">
               <motion.div
                 style={{
@@ -517,7 +527,7 @@ export function HeroSection() {
                 }}
                 className="relative w-full max-w-[290px] sm:max-w-[340px] lg:max-w-[390px] xl:max-w-[410px] mx-auto"
               >
-                {/* 0.2s Soft Purple Glow Behind Photo (Slowly Floating) */}
+                {/* 0.2s Purple Rim Glow Behind Photo */}
                 <motion.div
                   aria-hidden="true"
                   initial={shouldReduceMotion ? { opacity: 0.45 } : { opacity: 0 }}
@@ -525,7 +535,7 @@ export function HeroSection() {
                     shouldReduceMotion
                       ? { opacity: 0.45 }
                       : {
-                          opacity: [0.35, 0.55, 0.38, 0.35],
+                          opacity: [0.35, 0.58, 0.4, 0.35],
                           x: [-6, 8, -4, -6],
                           y: [-5, 6, 4, -5],
                         }
@@ -535,10 +545,10 @@ export function HeroSection() {
                     x: { duration: 14, repeat: Infinity, ease: 'easeInOut' },
                     y: { duration: 14, repeat: Infinity, ease: 'easeInOut' },
                   }}
-                  className="absolute -inset-3 rounded-full bg-gradient-to-tr from-[#7C3AED]/26 via-[#8B5CF6]/18 to-[#EC4899]/10 blur-[26px] sm:blur-[52px] pointer-events-none"
+                  className="absolute -inset-3 rounded-full bg-gradient-to-tr from-[#8B5CF6]/28 via-[#A855F7]/20 to-[#C084FC]/10 blur-[26px] sm:blur-[52px] pointer-events-none"
                 />
 
-                {/* Subtle Gold Rim Highlight */}
+                {/* Subtle Luxury Gold Rim Highlight */}
                 <motion.div
                   aria-hidden="true"
                   initial={shouldReduceMotion ? { opacity: 0.4 } : { opacity: 0 }}
@@ -552,10 +562,10 @@ export function HeroSection() {
                     x: { duration: 12, repeat: Infinity, ease: 'easeInOut' },
                     y: { duration: 12, repeat: Infinity, ease: 'easeInOut' },
                   }}
-                  className="hidden sm:block absolute top-4 right-0 w-28 h-28 rounded-full bg-[#F5B942]/16 blur-[40px] pointer-events-none"
+                  className="hidden sm:block absolute top-4 right-0 w-28 h-28 rounded-full bg-[#D4AF37]/16 blur-[40px] pointer-events-none"
                 />
 
-                {/* Desktop Hover 3D Tilt (Max 2 deg) & 1.03x Scale + Subtle Mouse Parallax */}
+                {/* Desktop Hover 3D Tilt (Max 2 deg) & 1.03x Scale */}
                 <motion.div
                   onMouseMove={handlePhotoMouseMove}
                   onMouseLeave={handlePhotoMouseLeave}
@@ -572,7 +582,7 @@ export function HeroSection() {
                   transition={{ duration: 0.36, ease: CINEMATIC_EASE }}
                   className="group/photo relative cursor-default"
                 >
-                  {/* Subtle Post-Entrance Floating Effect (3-5px smoothly up and down) */}
+                  {/* Subtle Post-Entrance Floating Effect */}
                   <motion.div
                     animate={shouldReduceMotion ? undefined : { y: [0, -4, 0, 4, 0] }}
                     transition={{
@@ -583,9 +593,8 @@ export function HeroSection() {
                     }}
                     className="relative"
                   >
-                    {/* Rounded Photo Frame with Subtle Purple/Gold Border & Traveling Border Light */}
-                    <div className="relative rounded-3xl p-[1px] overflow-hidden bg-gradient-to-br from-[#8B5CF6]/45 via-[#7C3AED]/22 to-[#F5B942]/38 shadow-[0_22px_55px_rgba(0,0,0,0.85),0_0_24px_rgba(124,58,237,0.18)] sm:shadow-[0_24px_65px_rgba(0,0,0,0.88),0_0_32px_rgba(124,58,237,0.24)] group-hover/photo:from-[#8B5CF6]/70 group-hover/photo:via-[#8B5CF6]/40 group-hover/photo:to-[#F5B942]/55 group-hover/photo:shadow-[0_28px_72px_rgba(0,0,0,0.92),0_0_46px_rgba(139,92,246,0.38)] transition-all duration-500">
-                      {/* Soft Rotating Purple/Gold Light Around Frame Border */}
+                    {/* Rounded Photo Frame with Purple/Gold Border & Traveling Light */}
+                    <div className="relative rounded-3xl p-[1px] overflow-hidden bg-gradient-to-br from-[#8B5CF6]/55 via-[#A855F7]/25 to-[#D4AF37]/45 shadow-[0_22px_55px_rgba(0,0,0,0.88),0_0_24px_rgba(139,92,246,0.2)] sm:shadow-[0_24px_65px_rgba(0,0,0,0.9),0_0_36px_rgba(139,92,246,0.26)] group-hover/photo:from-[#A855F7]/80 group-hover/photo:via-[#8B5CF6]/45 group-hover/photo:to-[#F5D76E]/60 group-hover/photo:shadow-[0_28px_72px_rgba(0,0,0,0.92),0_0_48px_rgba(168,85,247,0.4)] transition-all duration-500">
                       {!shouldReduceMotion && (
                         <motion.div
                           aria-hidden="true"
@@ -593,13 +602,13 @@ export function HeroSection() {
                           transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
                           style={{
                             background:
-                              'conic-gradient(from 0deg, transparent 0deg, rgba(139,92,246,0.45) 45deg, rgba(245,185,66,0.38) 85deg, transparent 130deg, transparent 360deg)',
+                              'conic-gradient(from 0deg, transparent 0deg, rgba(168,85,247,0.48) 45deg, rgba(212,175,55,0.4) 85deg, transparent 130deg, transparent 360deg)',
                           }}
                           className="pointer-events-none absolute -inset-1/2 opacity-50 group-hover/photo:opacity-85 transition-opacity duration-500"
                         />
                       )}
 
-                      {/* 0.3s → Sahal Photo Entrance: opacity 0, slight blur, scale 1.06, slight downward -> normal sharp */}
+                      {/* 0.3s → Sahal Photo Entrance */}
                       <motion.div
                         initial={
                           shouldReduceMotion
@@ -618,7 +627,7 @@ export function HeroSection() {
                           filter: 'blur(0px)',
                         }}
                         transition={{ duration: 0.85, delay: 0.3, ease: CINEMATIC_EASE }}
-                        className="relative aspect-[3/4] w-full rounded-[calc(1.5rem-1px)] overflow-hidden bg-[#09070D] ring-1 ring-inset ring-white/10"
+                        className="relative aspect-[3/4] w-full rounded-[calc(1.5rem-1px)] overflow-hidden bg-[#0A0A0F] ring-1 ring-inset ring-white/10"
                       >
                         <div className="w-full h-full">
                           <MediaFrame
@@ -636,14 +645,14 @@ export function HeroSection() {
                             aria-hidden="true"
                             className="pointer-events-none absolute inset-0 overflow-hidden"
                           >
-                            <div className="animate-sheen-sweep absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/[0.06] via-[#8B5CF6]/[0.06] to-transparent -skew-x-12 opacity-45 group-hover/photo:opacity-80 transition-opacity duration-300" />
+                            <div className="animate-sheen-sweep absolute inset-y-0 -left-1/2 w-1/2 bg-gradient-to-r from-transparent via-white/[0.06] via-[#C084FC]/[0.06] to-transparent -skew-x-12 opacity-45 group-hover/photo:opacity-80 transition-opacity duration-300" />
                           </div>
                         )}
 
-                        {/* Subtle Bottom Vignette */}
+                        {/* Subtle Bottom Vignette blending into dark studio */}
                         <div
                           aria-hidden="true"
-                          className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-[#09070D]/65 via-[#09070D]/15 to-transparent pointer-events-none"
+                          className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0A0A0F]/75 via-[#0A0A0F]/20 to-transparent pointer-events-none"
                         />
                       </motion.div>
                     </div>
@@ -654,11 +663,11 @@ export function HeroSection() {
           </div>
         </motion.div>
 
-        {/* 8. STATS SECTION: Viewport-triggered Count-Up + Smooth Stagger */}
+        {/* 8. STATS SECTION: Viewport-triggered Count-Up + Luxury Gold Highlights */}
         {settings.website.showStatsStrip && (
           <div
             ref={statsRef}
-            className="mt-12 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 border-y border-[#8B5CF6]/20 divide-y sm:divide-y-0 sm:divide-x divide-[#8B5CF6]/20"
+            className="mt-12 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 border-y border-white/[0.08] divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]"
           >
             {statsItems.map((stat, idx) => (
               <motion.div
@@ -677,10 +686,10 @@ export function HeroSection() {
                   active={statsRevealed}
                   delayMs={idx * 80}
                   className={`font-display text-2xl sm:text-3xl font-bold tabular-nums ${
-                    stat.highlight ? 'text-[#F5B942]' : 'text-white'
+                    stat.highlight ? 'text-[#D4AF37]' : 'text-white'
                   }`}
                 />
-                <p className="text-xs sm:text-sm text-[#D4D4D8] mt-1">
+                <p className="text-xs sm:text-sm text-[#A1A1AA] mt-1">
                   {stat.label}
                 </p>
               </motion.div>
@@ -688,7 +697,7 @@ export function HeroSection() {
           </div>
         )}
 
-        {/* 9. SCROLL INDICATOR: Subtle Fade-In & Gentle Repeated Arrow Motion */}
+        {/* 9. SCROLL INDICATOR */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -697,7 +706,7 @@ export function HeroSection() {
         >
           <a
             href="#about"
-            className="group inline-flex flex-col items-center gap-2 text-xs font-medium text-[#D4D4D8] hover:text-white transition-colors"
+            className="group inline-flex flex-col items-center gap-2 text-xs font-medium text-[#A1A1AA] hover:text-white transition-colors"
           >
             <span className="inline-flex items-center gap-2">
               <span>Scroll to explore</span>
@@ -705,33 +714,33 @@ export function HeroSection() {
                 animate={shouldReduceMotion ? undefined : { y: [0, 3.5, 0] }}
                 transition={{ duration: 2.1, repeat: Infinity, ease: 'easeInOut' }}
               >
-                <ArrowDown className="w-3.5 h-3.5 text-[#F5B942]" />
+                <ArrowDown className="w-3.5 h-3.5 text-[#D4AF37]" />
               </motion.span>
             </span>
             <span className="relative w-12 h-[2px] rounded-full bg-white/10 overflow-hidden">
               <motion.span
                 animate={shouldReduceMotion ? undefined : { x: ['-100%', '100%'] }}
                 transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute inset-0 bg-gradient-to-r from-[#7C3AED] via-[#EC4899] to-[#F5B942]"
+                className="absolute inset-0 bg-gradient-to-r from-[#8B5CF6] via-[#A855F7] to-[#D4AF37]"
               />
             </span>
           </a>
         </motion.div>
       </div>
 
-      {/* 10. BOTTOM MARQUEE: Seamless Infinite Loop, Gold Separators & Hover Brightness */}
+      {/* 10. BOTTOM MARQUEE */}
       {settings.website.showMarquee && (
         <div
-          className="mt-10 border-b border-[#8B5CF6]/20 pb-4 overflow-hidden select-none group/marquee"
+          className="mt-10 border-b border-white/[0.08] pb-4 overflow-hidden select-none group/marquee"
           aria-hidden="true"
         >
-          <div className="animate-marquee text-xs font-medium tracking-[0.18em] text-[#D4D4D8]/60 group-hover/marquee:text-white/90 transition-colors duration-300">
+          <div className="animate-marquee text-xs font-medium tracking-[0.18em] text-[#A1A1AA]/70 group-hover/marquee:text-white/95 transition-colors duration-300">
             {[0, 1].map((dupIdx) => (
               <div key={dupIdx} className="flex items-center shrink-0">
                 {MARQUEE_ITEMS.map((item) => (
                   <React.Fragment key={`${dupIdx}-${item}`}>
                     <span className="mx-6 whitespace-nowrap">{item}</span>
-                    <span className="text-[#F5B942]">·</span>
+                    <span className="text-[#D4AF37]">·</span>
                   </React.Fragment>
                 ))}
               </div>

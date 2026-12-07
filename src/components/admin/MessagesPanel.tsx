@@ -33,20 +33,20 @@ export function MessagesPanel({ onNotify }: { onNotify: (msg: string) => void })
     <div className="space-y-6">
       <div>
         <h2 className="font-display text-2xl font-bold text-white">Contact Messages</h2>
-        <p className="text-sm text-zinc-400">
+        <p className="text-sm text-[#A1A1AA]">
           Review inquiries submitted from your public portfolio contact form.
         </p>
       </div>
 
       <div className="flex flex-col md:flex-row gap-3 md:items-center justify-between">
         <div className="relative flex-1 max-w-sm">
-          <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#A1A1AA] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search messages..."
-            className="w-full pl-10 pr-4 py-2 text-sm rounded-xl bg-[#111115] border border-white/10 text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#E5A93C]"
+            className="w-full pl-10 pr-4 py-2 text-sm rounded-xl bg-[#111116] border border-[#8B5CF6]/25 text-white placeholder:text-[#A1A1AA]/60 focus:outline-none focus:border-[#8B5CF6]"
           />
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -55,10 +55,10 @@ export function MessagesPanel({ onNotify }: { onNotify: (msg: string) => void })
               key={status}
               type="button"
               onClick={() => setFilter(status)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg border capitalize transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-lg border capitalize transition-all cursor-pointer ${
                 filter === status
-                  ? 'bg-[#E5A93C] text-[#08080A] border-[#E5A93C] font-semibold'
-                  : 'bg-[#111115] text-zinc-400 border-white/10 hover:text-white'
+                  ? 'bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] text-white border-[#D4AF37]/40 font-semibold'
+                  : 'bg-[#111116] text-[#A1A1AA] border-[#8B5CF6]/20 hover:text-white'
               }`}
             >
               {status}
@@ -68,9 +68,9 @@ export function MessagesPanel({ onNotify }: { onNotify: (msg: string) => void })
       </div>
 
       {filtered.length === 0 ? (
-        <div className="bg-[#111115] border border-white/[0.08] rounded-2xl p-12 text-center space-y-2">
+        <div className="bg-[#111116] border border-[#8B5CF6]/20 rounded-2xl p-12 text-center space-y-2">
           <p className="font-display text-lg font-semibold text-white">No messages found</p>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-[#A1A1AA]">
             Visitor inquiries sent through your Contact section will appear here in real time.
           </p>
         </div>
@@ -79,15 +79,15 @@ export function MessagesPanel({ onNotify }: { onNotify: (msg: string) => void })
           {filtered.map((msg) => (
             <div
               key={msg.id}
-              className="bg-[#111115] border border-white/[0.08] rounded-2xl p-5 space-y-3"
+              className="bg-[#111116] border border-[#8B5CF6]/20 rounded-2xl p-5 space-y-3"
             >
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-[#A1A1AA]">
                   <span className="font-semibold text-sm text-white">{msg.name}</span>
                   <span aria-hidden="true">·</span>
                   <a
                     href={`mailto:${msg.email}`}
-                    className="text-[#E5A93C] hover:underline"
+                    className="text-[#D4AF37] hover:underline"
                   >
                     {msg.email}
                   </a>
@@ -99,10 +99,10 @@ export function MessagesPanel({ onNotify }: { onNotify: (msg: string) => void })
                   <span
                     className={`capitalize font-medium ${
                       msg.status === 'unread'
-                        ? 'text-emerald-400'
+                        ? 'text-[#C084FC]'
                         : msg.status === 'archived'
-                          ? 'text-zinc-500'
-                          : 'text-zinc-300'
+                          ? 'text-[#A1A1AA]/60'
+                          : 'text-[#A1A1AA]'
                     }`}
                   >
                     {msg.status}
@@ -112,7 +112,7 @@ export function MessagesPanel({ onNotify }: { onNotify: (msg: string) => void })
                 <div className="flex items-center gap-2 shrink-0">
                   <a
                     href={`mailto:${msg.email}?subject=${encodeURIComponent('Re: Portfolio Inquiry')}`}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-white/[0.06] text-zinc-200 hover:text-white"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#050507] border border-[#8B5CF6]/25 text-white hover:border-[#D4AF37]/50"
                   >
                     <Mail className="w-3.5 h-3.5" />
                     Reply
@@ -121,7 +121,7 @@ export function MessagesPanel({ onNotify }: { onNotify: (msg: string) => void })
                     <button
                       type="button"
                       onClick={() => handleStatus(msg.id, 'read')}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-white/[0.06] text-zinc-200 hover:text-white cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#050507] border border-[#8B5CF6]/25 text-white hover:border-[#D4AF37]/50 cursor-pointer"
                     >
                       <Check className="w-3.5 h-3.5" />
                       Mark Read
@@ -131,7 +131,7 @@ export function MessagesPanel({ onNotify }: { onNotify: (msg: string) => void })
                     <button
                       type="button"
                       onClick={() => handleStatus(msg.id, 'archived')}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-white/[0.06] text-zinc-300 hover:text-white cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#050507] border border-[#8B5CF6]/25 text-[#A1A1AA] hover:text-white cursor-pointer"
                     >
                       <Archive className="w-3.5 h-3.5" />
                       Archive
@@ -148,7 +148,7 @@ export function MessagesPanel({ onNotify }: { onNotify: (msg: string) => void })
                 </div>
               </div>
 
-              <p className="text-sm text-zinc-300 leading-relaxed whitespace-pre-wrap">
+              <p className="text-sm text-[#A1A1AA] leading-relaxed whitespace-pre-wrap">
                 {msg.message}
               </p>
             </div>
