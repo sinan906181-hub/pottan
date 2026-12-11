@@ -178,36 +178,42 @@ function mergeSettings(raw?: Record<string, unknown> | null): SiteSettings {
     },
     theme: {
       bgPrimary:
-        !theme.bgPrimary || theme.bgPrimary.toUpperCase() === '#050505'
+        !theme.bgPrimary || ['#050505', '#050507', '#040406'].includes(theme.bgPrimary.toUpperCase())
           ? DEFAULT_SETTINGS.theme.bgPrimary
           : String(theme.bgPrimary),
       bgSecondary:
-        !theme.bgSecondary || theme.bgSecondary.toUpperCase() === '#09070D'
+        !theme.bgSecondary || ['#09070D', '#0A0A0F', '#0A0A0D'].includes(theme.bgSecondary.toUpperCase())
           ? DEFAULT_SETTINGS.theme.bgSecondary
           : String(theme.bgSecondary),
       cardSurface:
-        !theme.cardSurface || theme.cardSurface.toUpperCase() === '#101014'
+        !theme.cardSurface || ['#101014', '#111116', '#0A0A0D', '#0D0E13', '#0B0D12'].includes(theme.cardSurface.toUpperCase())
           ? DEFAULT_SETTINGS.theme.cardSurface
           : String(theme.cardSurface),
       purpleAccent:
-        !theme.purpleAccent || theme.purpleAccent.toUpperCase() === '#7C3AED'
+        !theme.purpleAccent ||
+        ['#7C3AED', '#8B5CF6', '#A855F7', '#00A8FF', '#00D9FF', '#0088E8'].includes(
+          theme.purpleAccent.toUpperCase(),
+        )
           ? DEFAULT_SETTINGS.theme.purpleAccent
           : String(theme.purpleAccent),
       purpleGlow:
-        !theme.purpleGlow || theme.purpleGlow.toUpperCase() === '#8B5CF6'
+        !theme.purpleGlow ||
+        ['#8B5CF6', '#A855F7', '#C084FC', '#00D9FF', '#00A8FF', '#00C6FF'].includes(
+          theme.purpleGlow.toUpperCase(),
+        )
           ? DEFAULT_SETTINGS.theme.purpleGlow
           : String(theme.purpleGlow),
       goldAccent:
-        !theme.goldAccent || theme.goldAccent.toUpperCase() === '#F5B942'
+        !theme.goldAccent || ['#F5B942', '#D4AF37', '#00A8FF', '#00D9FF'].includes(theme.goldAccent.toUpperCase())
           ? DEFAULT_SETTINGS.theme.goldAccent
           : String(theme.goldAccent),
       goldHover:
-        !theme.goldHover || theme.goldHover.toUpperCase() === '#EAB308'
+        !theme.goldHover || ['#EAB308', '#F5D76E', '#00D9FF', '#00A8FF'].includes(theme.goldHover.toUpperCase())
           ? DEFAULT_SETTINGS.theme.goldHover
           : String(theme.goldHover),
       textPrimary: String(theme.textPrimary ?? DEFAULT_SETTINGS.theme.textPrimary),
       textMuted:
-        !theme.textMuted || theme.textMuted.toUpperCase() === '#D4D4D8'
+        !theme.textMuted || ['#D4D4D8', '#A1A1AA'].includes(theme.textMuted.toUpperCase())
           ? DEFAULT_SETTINGS.theme.textMuted
           : String(theme.textMuted),
     },
@@ -284,10 +290,8 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     root.style.setProperty('--theme-bg-primary', settings.theme.bgPrimary);
     root.style.setProperty('--theme-bg-secondary', settings.theme.bgSecondary);
     root.style.setProperty('--theme-card-surface', settings.theme.cardSurface);
-    root.style.setProperty('--theme-purple', settings.theme.purpleAccent);
-    root.style.setProperty('--theme-purple-glow', settings.theme.purpleGlow);
-    root.style.setProperty('--theme-gold', settings.theme.goldAccent);
-    root.style.setProperty('--theme-gold-hover', settings.theme.goldHover);
+    root.style.setProperty('--theme-accent', settings.theme.purpleAccent);
+    root.style.setProperty('--theme-accent-bright', settings.theme.purpleGlow);
     root.style.setProperty('--theme-text-primary', settings.theme.textPrimary);
     root.style.setProperty('--theme-text-muted', settings.theme.textMuted);
   }, [settings.theme]);
@@ -598,7 +602,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     }
     const colors = Object.values(next.theme);
     if (colors.some((c) => !isHexColor(c))) {
-      throw new Error('All theme colors must be valid 6-digit hex values (e.g. #7C3AED).');
+      throw new Error('All theme colors must be valid 6-digit hex values (e.g. #9DFF3F).');
     }
 
     const payload: SiteSettings = {

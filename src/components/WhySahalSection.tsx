@@ -1,6 +1,12 @@
 import { useRef } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { CINEMATIC_EASE, useSafeViewportReveal } from './motion/MotionPrimitives';
+import { CINEMATIC_EASE, RevealHeading, useSafeViewportReveal } from './motion/MotionPrimitives';
+import {
+  ClipPathTextReveal,
+  FadeSlideText,
+  RotatingLetterReveal,
+  ScrambleText,
+} from './motion/TextAnimations';
 
 const WHY_PILLARS = [
   {
@@ -31,21 +37,22 @@ export function WhySahalSection() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative py-16 sm:py-24 border-b border-white/[0.08] bg-[#111116]/70">
+    <section className="relative py-16 sm:py-24 border-b border-[#9DFF3F]/[0.14] bg-[#0D0D0F]">
       <div ref={ref} className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
-        <motion.div
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
-          animate={revealed ? { opacity: 1, y: 0 } : undefined}
-          transition={{ duration: 0.45, ease: CINEMATIC_EASE }}
-          className="mb-12 max-w-xl"
-        >
-          <p className="text-sm font-medium text-[#D4AF37] mb-2">Why Sahal?</p>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white text-balance">
-            Built on creative clarity and dependable execution
-          </h2>
-        </motion.div>
+        <div className="mb-12 max-w-xl">
+          <ClipPathTextReveal direction="left">
+            <p className="text-sm font-medium text-[#9DFF3F] mb-2">Why Sahal?</p>
+          </ClipPathTextReveal>
+          <RevealHeading
+            text="Built on creative clarity and dependable execution"
+            highlightWords={['clarity', 'execution']}
+            highlightTone="bright"
+            revealStyle="blur-scale"
+            className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white text-balance"
+          />
+        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-white/[0.08] rounded-2xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08] bg-[#111116]/90">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#9DFF3F]/[0.18] rounded-2xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-[#9DFF3F]/[0.16] bg-[#0D0D0F]">
           {WHY_PILLARS.map((item, idx) => (
             <motion.div
               key={item.number}
@@ -56,17 +63,24 @@ export function WhySahalSection() {
                 delay: idx * 0.08,
                 ease: CINEMATIC_EASE,
               }}
-              className="p-7 space-y-4 hover:bg-[#8B5CF6]/[0.06] transition-colors"
+              className="p-7 space-y-4 hover:bg-[#9DFF3F]/[0.05] transition-colors"
             >
-              <span className="font-mono-tabular text-xs font-medium text-[#D4AF37]">
-                {item.number}
+              <span className="font-mono-tabular text-xs font-medium text-[#9DFF3F]">
+                <ScrambleText text={item.number} delay={idx * 0.08} durationMs={480} />
               </span>
               <h3 className="font-display text-xl font-semibold text-white">
-                {item.title}
+                <RotatingLetterReveal
+                  text={item.title}
+                  delay={0.06 + idx * 0.08}
+                  stagger={0.024}
+                  hoverAccent
+                />
               </h3>
-              <p className="text-sm text-[#A1A1AA] leading-relaxed">
-                {item.description}
-              </p>
+              <FadeSlideText direction="up" distance={10} delay={0.14 + idx * 0.08}>
+                <p className="text-sm text-[#A1A1A1] leading-relaxed">
+                  {item.description}
+                </p>
+              </FadeSlideText>
             </motion.div>
           ))}
         </div>

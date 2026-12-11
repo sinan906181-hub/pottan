@@ -132,14 +132,14 @@ export function ImagesPanel({ onNotify }: { onNotify: (msg: string) => void }) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="font-display text-2xl font-bold text-white">Images &amp; Media Library</h2>
-          <p className="text-sm text-[#A1A1AA]">
+          <p className="text-sm text-[#A1A1A1]">
             Upload, replace, and manage section visuals, Sahal&apos;s portrait, and server media assets.
           </p>
         </div>
         <button
           type="submit"
           disabled={saving || Boolean(uploadingSlot)}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] text-white border border-[#D4AF37]/30 hover:shadow-[0_0_24px_rgba(139,92,246,0.38)] disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-gradient-to-r from-[#9DFF3F] to-[#B6FF55] text-[#08080A] border border-[#B6FF55]/40 hover:shadow-[0_0_24px_rgba(157,255,63,0.42)] disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
         >
           <Save className="w-4 h-4" />
           {saving ? 'Saving...' : 'Save Image Settings'}
@@ -147,14 +147,14 @@ export function ImagesPanel({ onNotify }: { onNotify: (msg: string) => void }) {
       </div>
 
       {/* Sahal Portrait Slot */}
-      <div className="bg-[#111116] border border-[#8B5CF6]/20 rounded-2xl p-6 space-y-4">
+      <div className="bg-[#0D0D0F] border border-[#9DFF3F]/18 rounded-2xl p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 className="font-display text-lg font-semibold text-white">Sahal Main Portrait</h3>
-            <p className="text-xs text-[#A1A1AA]">Displayed in the Home hero stage and About profile card.</p>
+            <p className="text-xs text-[#A1A1A1]">Displayed in the Home hero stage and About profile card.</p>
           </div>
-          <label className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#8B5CF6]/20 text-white border border-[#8B5CF6]/35 hover:border-[#D4AF37]/60 cursor-pointer">
-            <Upload className="w-3.5 h-3.5 text-[#D4AF37]" />
+          <label className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-lg bg-[#9DFF3F]/12 text-white border border-[#9DFF3F]/30 hover:border-[#B6FF55]/60 cursor-pointer">
+            <Upload className="w-3.5 h-3.5 text-[#B6FF55]" />
             {uploadingSlot === 'portrait' ? 'Uploading...' : 'Upload Portrait'}
             <input
               type="file"
@@ -166,7 +166,7 @@ export function ImagesPanel({ onNotify }: { onNotify: (msg: string) => void }) {
           </label>
         </div>
         <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-          <div className="w-24 h-32 rounded-xl overflow-hidden border border-[#8B5CF6]/25 bg-[#050507] shrink-0">
+          <div className="w-24 h-32 rounded-xl overflow-hidden border border-[#9DFF3F]/22 bg-[#08080A] shrink-0">
             <MediaFrame
               src={portraitUrl}
               alt="Sahal portrait"
@@ -178,7 +178,7 @@ export function ImagesPanel({ onNotify }: { onNotify: (msg: string) => void }) {
             maxLength={FIELD_LIMITS.portraitUrl}
             value={portraitUrl}
             onChange={(e) => setPortraitUrl(e.target.value)}
-            className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-white focus:outline-none focus:border-[#8B5CF6]"
+            className="w-full px-3.5 py-2.5 text-xs rounded-xl bg-[#08080A] border border-[#9DFF3F]/20 text-white focus:outline-none focus:border-[#B6FF55]"
           />
         </div>
       </div>
@@ -188,15 +188,15 @@ export function ImagesPanel({ onNotify }: { onNotify: (msg: string) => void }) {
         {IMAGE_SLOTS.map((slot) => (
           <div
             key={slot.key}
-            className="bg-[#111116] border border-[#8B5CF6]/20 rounded-2xl p-5 space-y-3"
+            className="bg-[#0D0D0F] border border-[#9DFF3F]/18 rounded-2xl p-5 space-y-3"
           >
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h4 className="font-display text-base font-semibold text-white">{slot.label}</h4>
-                <p className="text-xs text-[#A1A1AA]">{slot.hint}</p>
+                <p className="text-xs text-[#A1A1A1]">{slot.hint}</p>
               </div>
-              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#8B5CF6]/20 text-white border border-[#8B5CF6]/35 hover:border-[#D4AF37]/60 cursor-pointer shrink-0">
-                <Upload className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <label className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#9DFF3F]/12 text-white border border-[#9DFF3F]/30 hover:border-[#B6FF55]/60 cursor-pointer shrink-0">
+                <Upload className="w-3.5 h-3.5 text-[#B6FF55]" />
                 {uploadingSlot === slot.key ? 'Uploading...' : 'Upload'}
                 <input
                   type="file"
@@ -207,7 +207,7 @@ export function ImagesPanel({ onNotify }: { onNotify: (msg: string) => void }) {
                 />
               </label>
             </div>
-            <div className="aspect-video rounded-xl overflow-hidden border border-[#8B5CF6]/20 bg-[#050507]">
+            <div className="aspect-video rounded-xl overflow-hidden border border-[#9DFF3F]/18 bg-[#08080A]">
               <MediaFrame
                 src={imagesDraft[slot.key]}
                 alt={slot.label}
@@ -220,18 +220,18 @@ export function ImagesPanel({ onNotify }: { onNotify: (msg: string) => void }) {
               value={imagesDraft[slot.key]}
               onChange={(e) => setImagesDraft({ ...imagesDraft, [slot.key]: e.target.value })}
               placeholder="/uploads/... or https://..."
-              className="w-full px-3 py-2 text-xs rounded-lg bg-[#050507] border border-[#8B5CF6]/25 text-white focus:outline-none focus:border-[#8B5CF6]"
+              className="w-full px-3 py-2 text-xs rounded-lg bg-[#08080A] border border-[#9DFF3F]/20 text-white focus:outline-none focus:border-[#B6FF55]"
             />
           </div>
         ))}
       </div>
 
       {/* Uploaded Media Library */}
-      <div className="bg-[#111116] border border-[#8B5CF6]/20 rounded-2xl p-6 space-y-4">
+      <div className="bg-[#0D0D0F] border border-[#9DFF3F]/18 rounded-2xl p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="font-display text-lg font-semibold text-white">Uploaded Media Library</h3>
-            <p className="text-xs text-[#A1A1AA]">
+            <p className="text-xs text-[#A1A1A1]">
               Files uploaded directly to your studio server. Copy any URL to assign it to sections or projects.
             </p>
           </div>
@@ -240,12 +240,12 @@ export function ImagesPanel({ onNotify }: { onNotify: (msg: string) => void }) {
               type="button"
               onClick={refreshFiles}
               disabled={loadingFiles}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-[#050507] border border-[#8B5CF6]/25 text-[#A1A1AA] hover:text-white cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-[#08080A] border border-[#9DFF3F]/20 text-[#A1A1A1] hover:text-white cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loadingFiles ? 'animate-spin' : ''}`} />
               Refresh
             </button>
-            <label className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] text-white border border-[#D4AF37]/30 hover:shadow-[0_0_20px_rgba(139,92,246,0.35)] cursor-pointer">
+            <label className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-lg bg-gradient-to-r from-[#9DFF3F] to-[#B6FF55] text-[#08080A] border border-[#B6FF55]/40 hover:shadow-[0_0_20px_rgba(157,255,63,0.38)] cursor-pointer">
               <Upload className="w-3.5 h-3.5" />
               {uploadingSlot === 'library' ? 'Uploading...' : 'Upload Media'}
               <input
@@ -260,7 +260,7 @@ export function ImagesPanel({ onNotify }: { onNotify: (msg: string) => void }) {
         </div>
 
         {uploadedFiles.length === 0 ? (
-          <div className="rounded-xl border border-[#8B5CF6]/15 bg-[#050507] p-8 text-center text-xs text-[#A1A1AA]">
+          <div className="rounded-xl border border-[#9DFF3F]/15 bg-[#08080A] p-8 text-center text-xs text-[#A1A1A1]">
             No custom media files uploaded yet.
           </div>
         ) : (
@@ -268,9 +268,9 @@ export function ImagesPanel({ onNotify }: { onNotify: (msg: string) => void }) {
             {uploadedFiles.map((file) => (
               <div
                 key={file.filename}
-                className="rounded-xl border border-[#8B5CF6]/20 bg-[#050507] overflow-hidden flex flex-col justify-between"
+                className="rounded-xl border border-[#9DFF3F]/18 bg-[#08080A] overflow-hidden flex flex-col justify-between"
               >
-                <div className="aspect-video bg-[#050507]">
+                <div className="aspect-video bg-[#08080A]">
                   <MediaFrame
                     src={file.url}
                     alt={file.filename}
@@ -285,7 +285,7 @@ export function ImagesPanel({ onNotify }: { onNotify: (msg: string) => void }) {
                     <button
                       type="button"
                       onClick={() => handleCopyUrl(file.url)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs rounded-lg bg-[#8B5CF6]/15 text-[#A1A1AA] hover:text-white cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs rounded-lg bg-[#9DFF3F]/12 text-[#A1A1A1] hover:text-white cursor-pointer"
                     >
                       <Copy className="w-3 h-3" />
                       Copy URL

@@ -32,84 +32,84 @@ export function ContactPanel({ onNotify }: { onNotify: (msg: string) => void }) 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 className="font-display text-2xl font-bold text-white">Contact &amp; Socials</h2>
-          <p className="text-sm text-[#A1A1AA]">
+          <p className="text-sm text-[#A1A1A1]">
             Update public contact details, call-to-action copy, and social media URLs.
           </p>
         </div>
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] text-white border border-[#D4AF37]/30 hover:shadow-[0_0_24px_rgba(139,92,246,0.38)] disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-xl bg-gradient-to-r from-[#9DFF3F] to-[#B6FF55] text-[#08080A] border border-[#B6FF55]/40 hover:shadow-[0_0_24px_rgba(157,255,63,0.42)] disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
         >
           <Save className="w-4 h-4" />
           {saving ? 'Saving...' : 'Save Contact Info'}
         </button>
       </div>
 
-      <div className="bg-[#111116] border border-[#8B5CF6]/20 rounded-2xl p-6 space-y-4">
+      <div className="bg-[#0D0D0F] border border-[#9DFF3F]/18 rounded-2xl p-6 space-y-4">
         <div className="space-y-1.5">
-          <label className="block text-xs font-medium text-[#A1A1AA]">CTA Heading</label>
+          <label className="block text-xs font-medium text-[#A1A1A1]">CTA Heading</label>
           <input
             type="text"
             required
             maxLength={FIELD_LIMITS.ctaHeading}
             value={draft.ctaHeading}
             onChange={(e) => setDraft({ ...draft, ctaHeading: e.target.value })}
-            className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-white focus:outline-none focus:border-[#8B5CF6]"
+            className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#08080A] border border-[#9DFF3F]/20 text-white focus:outline-none focus:border-[#B6FF55]"
           />
         </div>
 
         <div className="space-y-1.5">
-          <label className="block text-xs font-medium text-[#A1A1AA]">CTA Subtext</label>
+          <label className="block text-xs font-medium text-[#A1A1A1]">CTA Subtext</label>
           <textarea
             rows={2}
             maxLength={FIELD_LIMITS.ctaSubtext}
             value={draft.ctaSubtext}
             onChange={(e) => setDraft({ ...draft, ctaSubtext: e.target.value })}
-            className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-white focus:outline-none focus:border-[#8B5CF6]"
+            className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#08080A] border border-[#9DFF3F]/20 text-white focus:outline-none focus:border-[#B6FF55]"
           />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#A1A1AA]">Public Email</label>
+            <label className="block text-xs font-medium text-[#A1A1A1]">Public Email</label>
             <input
               type="email"
               required
               maxLength={FIELD_LIMITS.email}
               value={draft.email}
               onChange={(e) => setDraft({ ...draft, email: e.target.value })}
-              className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-white focus:outline-none focus:border-[#8B5CF6]"
+              className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#08080A] border border-[#9DFF3F]/20 text-white focus:outline-none focus:border-[#B6FF55]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#A1A1AA]">Phone</label>
+            <label className="block text-xs font-medium text-[#A1A1A1]">Phone</label>
             <input
               type="text"
               maxLength={FIELD_LIMITS.phone}
               value={draft.phone}
               onChange={(e) => setDraft({ ...draft, phone: e.target.value })}
-              className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-white focus:outline-none focus:border-[#8B5CF6]"
+              className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#08080A] border border-[#9DFF3F]/20 text-white focus:outline-none focus:border-[#B6FF55]"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-medium text-[#A1A1AA]">Location</label>
+            <label className="block text-xs font-medium text-[#A1A1A1]">Location</label>
             <input
               type="text"
               maxLength={FIELD_LIMITS.location}
               value={draft.location}
               onChange={(e) => setDraft({ ...draft, location: e.target.value })}
-              className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-white focus:outline-none focus:border-[#8B5CF6]"
+              className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#08080A] border border-[#9DFF3F]/20 text-white focus:outline-none focus:border-[#B6FF55]"
             />
           </div>
         </div>
       </div>
 
-      <div className="bg-[#111116] border border-[#8B5CF6]/20 rounded-2xl p-6 space-y-4">
+      <div className="bg-[#0D0D0F] border border-[#9DFF3F]/18 rounded-2xl p-6 space-y-4">
         <h3 className="font-display text-lg font-semibold text-white">Social Media URLs</h3>
-        <p className="text-xs text-[#A1A1AA]">
+        <p className="text-xs text-[#A1A1A1]">
           Leave any field blank to hide that social button on the public site.
         </p>
 
@@ -123,7 +123,7 @@ export function ContactPanel({ onNotify }: { onNotify: (msg: string) => void }) 
             { key: 'xTwitter', label: 'X / Twitter' },
           ].map((item) => (
             <div key={item.key} className="space-y-1.5">
-              <label className="block text-xs font-medium text-[#A1A1AA]">{item.label}</label>
+              <label className="block text-xs font-medium text-[#A1A1A1]">{item.label}</label>
               <input
                 type="url"
                 maxLength={FIELD_LIMITS.socialUrl}
@@ -132,7 +132,7 @@ export function ContactPanel({ onNotify }: { onNotify: (msg: string) => void }) 
                   setDraft({ ...draft, [item.key]: e.target.value })
                 }
                 placeholder="https://..."
-                className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-white focus:outline-none focus:border-[#8B5CF6]"
+                className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#08080A] border border-[#9DFF3F]/20 text-white focus:outline-none focus:border-[#B6FF55]"
               />
             </div>
           ))}

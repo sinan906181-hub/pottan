@@ -6,18 +6,16 @@
     --font-display: "Bricolage Grotesque", system-ui, sans-serif;
     --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, monospace;
-    --theme-bg-primary: #050507;
-    --theme-bg-secondary: #0A0A0F;
-    --theme-bg-depth: #08080D;
-    --theme-card-surface: #111116;
-    --theme-purple: #8B5CF6;
-    --theme-purple-bright: #A855F7;
-    --theme-purple-soft: #C084FC;
-    --theme-purple-glow: #A855F7;
-    --theme-gold: #D4AF37;
-    --theme-gold-hover: #F5D76E;
+    --theme-bg-primary: #08080A;
+    --theme-bg-secondary: #0D0D0F;
+    --theme-bg-depth: #0D0D0F;
+    --theme-card-surface: #0D0D0F;
+    --theme-accent: #9DFF3F;
+    --theme-accent-bright: #B6FF55;
+    --theme-border-neon: rgba(157, 255, 63, 0.18);
+    --theme-glow-neon: rgba(157, 255, 63, 0.35);
     --theme-text-primary: #FFFFFF;
-    --theme-text-muted: #A1A1AA;
+    --theme-text-muted: #A1A1A1;
   }
 
   html {
@@ -25,8 +23,20 @@
     background-color: var(--theme-bg-primary);
     color: var(--theme-text-primary);
     color-scheme: dark;
-    scroll-behavior: smooth;
     overflow-x: clip;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
   }
 
   body {
@@ -54,20 +64,20 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Dark Luxury #111116 Glassmorphism Surfaces with Subtle Purple Gradient */
+/* Dark Black + Neon Lime Green #0D0D0F Elevated Glass Surfaces */
 .glass-surface {
   background: linear-gradient(
-    145deg,
-    rgba(22, 19, 32, 0.86) 0%,
-    rgba(17, 17, 22, 0.9) 55%,
-    rgba(10, 10, 15, 0.94) 100%
+    155deg,
+    rgba(19, 21, 22, 0.9) 0%,
+    rgba(13, 13, 15, 0.95) 55%,
+    rgba(8, 8, 10, 0.98) 100%
   );
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(157, 255, 63, 0.18);
   box-shadow:
-    inset 0 1px 0 rgba(192, 132, 252, 0.08),
-    0 18px 44px -20px rgba(0, 0, 0, 0.9);
+    inset 0 1px 0 rgba(182, 255, 85, 0.08),
+    0 20px 48px -22px rgba(0, 0, 0, 0.95);
 }
 
 .glass-surface-hover {
@@ -80,24 +90,73 @@
 
 .glass-surface-hover:hover {
   background: linear-gradient(
-    145deg,
-    rgba(29, 22, 46, 0.92) 0%,
-    rgba(17, 17, 22, 0.95) 60%,
-    rgba(12, 10, 20, 0.97) 100%
+    155deg,
+    rgba(20, 24, 19, 0.93) 0%,
+    rgba(13, 13, 15, 0.96) 60%,
+    rgba(8, 8, 10, 0.99) 100%
   );
-  border-color: rgba(139, 92, 246, 0.45);
+  border-color: rgba(182, 255, 85, 0.48);
   box-shadow:
-    inset 0 1px 0 rgba(192, 132, 252, 0.16),
-    0 24px 56px -18px rgba(139, 92, 246, 0.34),
-    0 10px 28px -12px rgba(0, 0, 0, 0.82);
+    inset 0 1px 0 rgba(182, 255, 85, 0.18),
+    0 24px 58px -18px rgba(157, 255, 63, 0.28),
+    0 10px 28px -12px rgba(0, 0, 0, 0.88);
   transform: translateY(-4px);
 }
 
-/* Subtle architectural studio grid */
+/* Dark Black Button -> Neon Lime Fill & Glow Transition */
+.btn-electric {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(13, 13, 15, 0.94);
+  border: 1px solid rgba(157, 255, 63, 0.35);
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 rgba(182, 255, 85, 0.08),
+    0 8px 24px -10px rgba(0, 0, 0, 0.85);
+  transition:
+    background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 200ms ease;
+}
+
+.btn-electric:hover {
+  background-color: #9DFF3F;
+  border-color: #B6FF55;
+  color: #08080A;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 10px 32px -4px rgba(157, 255, 63, 0.35),
+    0 0 24px rgba(157, 255, 63, 0.35);
+}
+
+.btn-electric-ghost {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(13, 13, 15, 0.82);
+  border: 1px solid rgba(157, 255, 63, 0.22);
+  color: #FFFFFF;
+  transition:
+    background-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-electric-ghost:hover {
+  background-color: rgba(157, 255, 63, 0.12);
+  border-color: rgba(182, 255, 85, 0.58);
+  box-shadow:
+    0 10px 30px -6px rgba(157, 255, 63, 0.25),
+    0 0 16px rgba(182, 255, 85, 0.16);
+}
+
+/* Precision studio architectural grid */
 .bg-studio-grid {
   background-image:
-    linear-gradient(to right, rgba(139, 92, 246, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(139, 92, 246, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(157, 255, 63, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(157, 255, 63, 0.04) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
@@ -106,7 +165,7 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
 }
 
-/* Hover light-reflection sweep for cards and CTA buttons */
+/* Hover neon-lime light-reflection sweep for buttons & cards */
 .btn-light-sweep {
   position: relative;
   overflow: hidden;
@@ -120,8 +179,8 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.32) 48%,
-    rgba(245, 215, 110, 0.22) 60%,
+    rgba(255, 255, 255, 0.26) 48%,
+    rgba(182, 255, 85, 0.28) 60%,
     transparent 100%
   );
   transform: skewX(-22deg) translate3d(-120%, 0, 0);
@@ -148,9 +207,9 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(192, 132, 252, 0.08) 38%,
-    rgba(139, 92, 246, 0.14) 52%,
-    rgba(212, 175, 55, 0.08) 68%,
+    rgba(157, 255, 63, 0.08) 38%,
+    rgba(182, 255, 85, 0.14) 52%,
+    rgba(255, 255, 255, 0.06) 68%,
     transparent 100%
   );
   transform: skewX(-20deg) translate3d(0, 0, 0);
@@ -167,6 +226,30 @@
   transform: skewX(-20deg) translate3d(340%, 0, 0);
 }
 
+/* Text vertical roll hover effect */
+.text-roll-inner {
+  display: inline-flex;
+  flex-direction: column;
+  height: 1.25em;
+  line-height: 1.25em;
+  overflow: hidden;
+}
+
+.text-roll-track {
+  display: inline-flex;
+  flex-direction: column;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .text-roll-track {
+  transform: translateY(-50%);
+}
+
+/* 3D depth helpers */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
 /* Ambient animations (pure GPU transform & opacity) */
 @keyframes marquee-scroll {
   0% {
@@ -174,6 +257,15 @@
   }
   100% {
     transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -198,22 +290,22 @@
 @keyframes aurora-shift {
   0%, 100% {
     transform: translate3d(-1.5%, 0, 0) scale(1);
-    opacity: 0.35;
+    opacity: 0.3;
   }
   50% {
     transform: translate3d(1.5%, -1.5%, 0) scale(1.04);
-    opacity: 0.52;
+    opacity: 0.48;
   }
 }
 
 @keyframes beam-drift {
   0%, 100% {
     transform: translate3d(-3%, -2%, 0) rotate(-18deg);
-    opacity: 0.22;
+    opacity: 0.18;
   }
   50% {
     transform: translate3d(3%, 2%, 0) rotate(-15deg);
-    opacity: 0.42;
+    opacity: 0.34;
   }
 }
 
@@ -226,10 +318,32 @@
   }
 }
 
+@keyframes light-trail {
+  0% {
+    transform: translate3d(-40%, 0, 0);
+  }
+  100% {
+    transform: translate3d(140%, 0, 0);
+  }
+}
+
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 38s linear infinite;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll-reverse 34s linear infinite;
+}
+
+.marquee-pause-hover:hover .animate-marquee,
+.marquee-pause-hover:focus-within .animate-marquee,
+.marquee-pause-hover:hover .animate-marquee-reverse,
+.marquee-pause-hover:focus-within .animate-marquee-reverse {
+  animation-play-state: paused;
 }
 
 .animate-float-slow {
@@ -252,39 +366,48 @@
   animation: sheen-sweep 7.5s ease-in-out infinite;
 }
 
+.animate-light-trail {
+  animation: light-trail 7s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
+  .animate-marquee-reverse,
   .animate-float-slow,
   .animate-gradient-drift,
   .animate-aurora-shift,
   .animate-beam-drift,
-  .animate-sheen-sweep {
+  .animate-sheen-sweep,
+  .animate-light-trail {
     animation: none !important;
   }
   .btn-light-sweep::after,
   .card-hover-sheen::before {
     display: none !important;
   }
+  .group:hover .text-roll-track {
+    transform: none !important;
+  }
   html {
     scroll-behavior: auto !important;
   }
 }
 
-/* Custom Dark Luxury Scrollbar */
+/* Custom Black + Neon Lime Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #050507;
+  background: #08080A;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #241E34;
+  background: #1C2119;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #4B3873;
+  background: #9DFF3F;
 }

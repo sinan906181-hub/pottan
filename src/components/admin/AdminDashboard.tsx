@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import {
   ArrowLeft,
   Briefcase,
@@ -163,8 +164,8 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
   // Loading auth status
   if (!authReady) {
     return (
-      <div className="min-h-screen bg-[#050507] flex items-center justify-center p-6">
-        <div className="w-full max-w-md bg-[#111116] border border-[#8B5CF6]/25 rounded-2xl p-8 space-y-4">
+      <div className="min-h-screen bg-[#08080A] flex items-center justify-center p-6">
+        <div className="w-full max-w-md bg-[#0D0D0F] border border-[#9DFF3F]/20 rounded-2xl p-8 space-y-4">
           <div className="h-6 w-40 bg-white/10 rounded animate-pulse" />
           <div className="h-4 w-64 bg-white/[0.06] rounded animate-pulse" />
           <div className="h-11 w-full bg-white/10 rounded-xl animate-pulse" />
@@ -176,21 +177,25 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
   // Protected Admin Password Login Gate
   if (!isAdmin) {
     return (
-      <div className="relative min-h-screen bg-[#050507] flex items-center justify-center p-6 overflow-hidden">
+      <div className="relative min-h-screen bg-[#08080A] flex items-center justify-center p-6 overflow-hidden">
         <div
           aria-hidden="true"
-          className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[420px] h-[420px] rounded-full bg-[#8B5CF6]/18 blur-[140px] pointer-events-none"
+          className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[420px] h-[420px] rounded-full bg-[#9DFF3F]/14 blur-[140px] pointer-events-none"
         />
 
-        <div className="relative z-10 w-full max-w-md bg-[#111116] border border-[#8B5CF6]/25 rounded-2xl p-8 space-y-6 shadow-[0_24px_80px_rgba(0,0,0,0.85),0_0_50px_rgba(139,92,246,0.16)]">
+        <motion.div
+          animate={authError ? { x: [0, -7, 7, -5, 5, 0] } : { x: 0 }}
+          transition={{ duration: 0.36 }}
+          className="relative z-10 w-full max-w-md bg-[#0D0D0F] border border-[#9DFF3F]/22 rounded-2xl p-8 space-y-6 shadow-[0_24px_80px_rgba(0,0,0,0.85),0_0_50px_rgba(157,255,63,0.14)]"
+        >
           <div className="space-y-2.5">
-            <div className="w-11 h-11 rounded-xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/35 text-[#D4AF37] flex items-center justify-center">
+            <div className="w-11 h-11 rounded-xl bg-[#9DFF3F]/15 border border-[#9DFF3F]/30 text-[#B6FF55] flex items-center justify-center">
               <Lock className="w-5 h-5" />
             </div>
             <h1 className="font-display text-2xl font-bold text-white pt-1">
               Studio Admin Login
             </h1>
-            <p className="text-sm text-[#A1A1AA] leading-relaxed">
+            <p className="text-sm text-[#A1A1A1] leading-relaxed">
               {isPasswordConfigured
                 ? 'Enter the administrator password to access full website controls.'
                 : 'Initialize the administrator password to secure and unlock the Studio Admin Panel.'}
@@ -211,7 +216,7 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
               <div className="space-y-2">
                 <label
                   htmlFor="admin-password-input"
-                  className="block text-xs font-medium text-[#A1A1AA]"
+                  className="block text-xs font-medium text-[#A1A1A1]"
                 >
                   Admin Password
                 </label>
@@ -225,13 +230,13 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter admin password"
-                    className="w-full px-4 py-3 pr-11 text-sm rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-white placeholder:text-[#A1A1AA]/50 focus:outline-none focus:border-[#8B5CF6] transition-colors"
+                    className="w-full px-4 py-3 pr-11 text-sm rounded-xl bg-[#08080A] border border-[#9DFF3F]/22 text-white placeholder:text-[#A1A1A1]/50 focus:outline-none focus:border-[#B6FF55] transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute inset-y-0 right-0 px-3.5 flex items-center text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
+                    className="absolute inset-y-0 right-0 px-3.5 flex items-center text-[#A1A1A1] hover:text-white transition-colors cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -242,7 +247,7 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
                 <button
                   type="submit"
                   disabled={signingIn}
-                  className="w-full py-3 px-4 text-sm font-semibold rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] text-white border border-[#D4AF37]/30 hover:shadow-[0_0_24px_rgba(139,92,246,0.38)] disabled:opacity-60 transition-all cursor-pointer"
+                  className="w-full py-3 px-4 text-sm font-semibold rounded-xl bg-gradient-to-r from-[#9DFF3F] to-[#B6FF55] text-[#08080A] border border-[#B6FF55]/40 hover:shadow-[0_0_24px_rgba(157,255,63,0.42)] disabled:opacity-60 transition-all cursor-pointer"
                 >
                   {signingIn ? 'Verifying...' : 'Login to Admin Panel'}
                 </button>
@@ -250,7 +255,7 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
                 <button
                   type="button"
                   onClick={onBackToPublic}
-                  className="w-full py-3 px-4 text-sm font-medium rounded-xl bg-[#050507] text-[#A1A1AA] hover:text-white border border-[#8B5CF6]/25 hover:border-[#D4AF37]/50 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3 px-4 text-sm font-medium rounded-xl bg-[#08080A] text-[#A1A1A1] hover:text-white border border-[#9DFF3F]/20 hover:border-[#B6FF55]/50 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   Back to Public Website
@@ -262,7 +267,7 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
               <div className="space-y-2">
                 <label
                   htmlFor="admin-setup-password"
-                  className="block text-xs font-medium text-[#A1A1AA]"
+                  className="block text-xs font-medium text-[#A1A1A1]"
                 >
                   Admin Password
                 </label>
@@ -277,13 +282,13 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter admin password"
-                    className="w-full px-4 py-3 pr-11 text-sm rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-white placeholder:text-[#A1A1AA]/50 focus:outline-none focus:border-[#8B5CF6] transition-colors"
+                    className="w-full px-4 py-3 pr-11 text-sm rounded-xl bg-[#08080A] border border-[#9DFF3F]/22 text-white placeholder:text-[#A1A1A1]/50 focus:outline-none focus:border-[#B6FF55] transition-colors"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((prev) => !prev)}
                     aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    className="absolute inset-y-0 right-0 px-3.5 flex items-center text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
+                    className="absolute inset-y-0 right-0 px-3.5 flex items-center text-[#A1A1A1] hover:text-white transition-colors cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -293,7 +298,7 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
               <div className="space-y-2">
                 <label
                   htmlFor="admin-setup-confirm"
-                  className="block text-xs font-medium text-[#A1A1AA]"
+                  className="block text-xs font-medium text-[#A1A1A1]"
                 >
                   Confirm Admin Password
                 </label>
@@ -306,7 +311,7 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter admin password"
-                  className="w-full px-4 py-3 text-sm rounded-xl bg-[#050507] border border-[#8B5CF6]/25 text-white placeholder:text-[#A1A1AA]/50 focus:outline-none focus:border-[#8B5CF6] transition-colors"
+                  className="w-full px-4 py-3 text-sm rounded-xl bg-[#08080A] border border-[#9DFF3F]/22 text-white placeholder:text-[#A1A1A1]/50 focus:outline-none focus:border-[#B6FF55] transition-colors"
                 />
               </div>
 
@@ -314,7 +319,7 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
                 <button
                   type="submit"
                   disabled={signingIn}
-                  className="w-full py-3 px-4 text-sm font-semibold rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] text-white border border-[#D4AF37]/30 hover:shadow-[0_0_24px_rgba(139,92,246,0.38)] disabled:opacity-60 transition-all cursor-pointer"
+                  className="w-full py-3 px-4 text-sm font-semibold rounded-xl bg-gradient-to-r from-[#9DFF3F] to-[#B6FF55] text-[#08080A] border border-[#B6FF55]/40 hover:shadow-[0_0_24px_rgba(157,255,63,0.42)] disabled:opacity-60 transition-all cursor-pointer"
                 >
                   {signingIn ? 'Saving...' : 'Login to Admin Panel'}
                 </button>
@@ -322,7 +327,7 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
                 <button
                   type="button"
                   onClick={onBackToPublic}
-                  className="w-full py-3 px-4 text-sm font-medium rounded-xl bg-[#050507] text-[#A1A1AA] hover:text-white border border-[#8B5CF6]/25 hover:border-[#D4AF37]/50 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3 px-4 text-sm font-medium rounded-xl bg-[#08080A] text-[#A1A1A1] hover:text-white border border-[#9DFF3F]/20 hover:border-[#B6FF55]/50 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   Back to Public Website
@@ -330,7 +335,7 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
               </div>
             </form>
           )}
-        </div>
+        </motion.div>
       </div>
     );
   }
@@ -359,20 +364,20 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
   const activeLabel = allItems.find((item) => item.id === activeTab)?.label ?? 'Dashboard';
 
   return (
-    <div className="min-h-screen bg-[#050507] text-white flex flex-col lg:flex-row">
+    <div className="min-h-screen bg-[#08080A] text-white flex flex-col lg:flex-row">
       {/* Sidebar */}
-      <aside className="lg:w-64 shrink-0 border-b lg:border-b-0 lg:border-r border-[#8B5CF6]/20 bg-[#0A0A0F] flex flex-col justify-between">
+      <aside className="lg:w-64 shrink-0 border-b lg:border-b-0 lg:border-r border-[#9DFF3F]/18 bg-[#0D0D0F] flex flex-col justify-between">
         <div className="p-5 space-y-6">
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="font-display text-lg font-bold text-white">SAHAL</p>
-              <p className="text-xs text-[#D4AF37]">Admin Control Studio</p>
+              <p className="text-xs text-[#B6FF55]">Admin Control Studio</p>
             </div>
             <div className="lg:hidden flex items-center gap-2">
               <button
                 type="button"
                 onClick={handleLogout}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#111116] border border-[#8B5CF6]/25 text-[#A1A1AA] hover:text-white cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#08080A] border border-[#9DFF3F]/20 text-[#A1A1A1] hover:text-white cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 Logout
@@ -380,7 +385,7 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
               <button
                 type="button"
                 onClick={onBackToPublic}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#111116] border border-[#8B5CF6]/25 text-[#A1A1AA] hover:text-white"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-[#08080A] border border-[#9DFF3F]/20 text-[#A1A1A1] hover:text-white"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Site
@@ -390,7 +395,7 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
 
           <nav aria-label="Admin Navigation" className="space-y-5">
             <div className="space-y-1.5">
-              <p className="hidden lg:block px-3 text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]/65">
+              <p className="hidden lg:block px-3 text-[11px] font-semibold uppercase tracking-wider text-[#A1A1A1]/65">
                 Sections &amp; Inbox
               </p>
               <div className="flex lg:flex-col gap-1 overflow-x-auto pb-1 lg:pb-0">
@@ -404,8 +409,8 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
                       onClick={() => setActiveTab(item.id)}
                       className={`flex items-center justify-between gap-3 px-3.5 py-2 text-sm font-medium rounded-xl transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                         isActive
-                          ? 'bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] text-white font-semibold border border-[#D4AF37]/30 shadow-[0_0_20px_rgba(139,92,246,0.28)]'
-                          : 'text-[#A1A1AA] hover:text-white hover:bg-[#8B5CF6]/15'
+                          ? 'bg-gradient-to-r from-[#9DFF3F] to-[#B6FF55] text-[#08080A] font-semibold border border-[#B6FF55]/40 shadow-[0_0_20px_rgba(157,255,63,0.28)]'
+                          : 'text-[#A1A1A1] hover:text-white hover:bg-[#9DFF3F]/12'
                       }`}
                     >
                       <span className="flex items-center gap-2.5">
@@ -415,7 +420,7 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
                       {typeof item.count === 'number' && (
                         <span
                           className={`font-mono-tabular text-xs ${
-                            isActive ? 'text-[#F5D76E]' : 'text-[#A1A1AA]/70'
+                            isActive ? 'text-[#08080A]/80 font-bold' : 'text-[#A1A1A1]/70'
                           }`}
                         >
                           {item.count}
@@ -428,7 +433,7 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
             </div>
 
             <div className="space-y-1.5">
-              <p className="hidden lg:block px-3 text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]/65">
+              <p className="hidden lg:block px-3 text-[11px] font-semibold uppercase tracking-wider text-[#A1A1A1]/65">
                 Design &amp; System
               </p>
               <div className="flex lg:flex-col gap-1 overflow-x-auto pb-1 lg:pb-0">
@@ -442,8 +447,8 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
                       onClick={() => setActiveTab(item.id)}
                       className={`flex items-center justify-between gap-3 px-3.5 py-2 text-sm font-medium rounded-xl transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                         isActive
-                          ? 'bg-gradient-to-r from-[#8B5CF6] to-[#A855F7] text-white font-semibold border border-[#D4AF37]/30 shadow-[0_0_20px_rgba(139,92,246,0.28)]'
-                          : 'text-[#A1A1AA] hover:text-white hover:bg-[#8B5CF6]/15'
+                          ? 'bg-gradient-to-r from-[#9DFF3F] to-[#B6FF55] text-[#08080A] font-semibold border border-[#B6FF55]/40 shadow-[0_0_20px_rgba(157,255,63,0.28)]'
+                          : 'text-[#A1A1A1] hover:text-white hover:bg-[#9DFF3F]/12'
                       }`}
                     >
                       <span className="flex items-center gap-2.5">
@@ -458,15 +463,15 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
           </nav>
         </div>
 
-        <div className="hidden lg:block p-5 border-t border-[#8B5CF6]/20 space-y-3">
-          <div className="flex items-center gap-2 text-xs text-[#A1A1AA] truncate">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+        <div className="hidden lg:block p-5 border-t border-[#9DFF3F]/18 space-y-3">
+          <div className="flex items-center gap-2 text-xs text-[#A1A1A1] truncate">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#B6FF55] shrink-0" />
             <span className="truncate">Admin Session Active</span>
           </div>
           <button
             type="button"
             onClick={handleLogout}
-            className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-medium rounded-xl bg-[#111116] text-[#A1A1AA] hover:text-white border border-[#8B5CF6]/25 hover:border-[#D4AF37]/50 cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-medium rounded-xl bg-[#08080A] text-[#A1A1A1] hover:text-white border border-[#9DFF3F]/20 hover:border-[#B6FF55]/50 cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             Logout
@@ -477,8 +482,8 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Bar */}
-        <header className="h-16 px-5 sm:px-8 border-b border-[#8B5CF6]/20 flex items-center justify-between gap-4 bg-[#050507]/90 backdrop-blur-md sticky top-0 z-30">
-          <div className="flex items-center gap-2 text-sm text-[#A1A1AA] min-w-0">
+        <header className="h-16 px-5 sm:px-8 border-b border-[#9DFF3F]/18 flex items-center justify-between gap-4 bg-[#08080A]/90 backdrop-blur-md sticky top-0 z-30">
+          <div className="flex items-center gap-2 text-sm text-[#A1A1A1] min-w-0">
             <span className="whitespace-nowrap">Admin</span>
             <span aria-hidden="true">/</span>
             <span className="text-white font-medium truncate">{activeLabel}</span>
@@ -489,7 +494,7 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
               type="button"
               disabled={syncing}
               onClick={handleSyncDefaults}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg bg-[#111116] text-[#A1A1AA] hover:text-white border border-[#8B5CF6]/25 hover:border-[#D4AF37]/50 whitespace-nowrap shrink-0 cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg bg-[#0D0D0F] text-[#A1A1A1] hover:text-white border border-[#9DFF3F]/20 hover:border-[#B6FF55]/50 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${syncing ? 'animate-spin' : ''}`} />
               Sync Defaults
@@ -497,9 +502,9 @@ export function AdminDashboard({ onBackToPublic }: { onBackToPublic: () => void 
             <button
               type="button"
               onClick={onBackToPublic}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-[#111116] text-white border border-[#8B5CF6]/35 hover:border-[#D4AF37]/60 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-[#0D0D0F] text-white border border-[#9DFF3F]/30 hover:border-[#B6FF55]/60 whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <ArrowLeft className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <ArrowLeft className="w-3.5 h-3.5 text-[#B6FF55]" />
               View Public Site
             </button>
           </div>

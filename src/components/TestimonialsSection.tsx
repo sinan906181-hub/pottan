@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
-import { CINEMATIC_EASE, useSafeViewportReveal } from './motion/MotionPrimitives';
+import { CINEMATIC_EASE, RevealHeading, useSafeViewportReveal } from './motion/MotionPrimitives';
+import { ScrambleText, TypewriterText, WordReveal } from './motion/TextAnimations';
 
 interface TestimonialItem {
   id: string;
@@ -68,7 +69,7 @@ export function TestimonialsSection() {
   };
 
   return (
-    <section className="relative py-16 sm:py-24 border-b border-white/[0.08] bg-[#08080D]">
+    <section className="relative py-16 sm:py-24 border-b border-[#9DFF3F]/[0.14] bg-[#08080A]">
       <div ref={ref} className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
@@ -77,10 +78,16 @@ export function TestimonialsSection() {
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10"
         >
           <div className="max-w-xl">
-            <p className="text-sm font-medium text-[#D4AF37] mb-2">Testimonials</p>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white text-balance">
-              Trusted by creators and modern studios
-            </h2>
+            <p className="text-sm font-medium text-[#9DFF3F] mb-2">
+              <TypewriterText text="Testimonials" charSpeedMs={36} />
+            </p>
+            <RevealHeading
+              text="Trusted by creators and modern studios"
+              highlightWords={['modern', 'studios']}
+              highlightTone="blue"
+              revealStyle="word-mask"
+              className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white text-balance"
+            />
           </div>
 
           <div className="flex items-center gap-2">
@@ -88,7 +95,7 @@ export function TestimonialsSection() {
               type="button"
               onClick={handlePrev}
               aria-label="Previous testimonial"
-              className="w-10 h-10 rounded-xl glass-surface text-[#A1A1AA] hover:text-white hover:border-[#8B5CF6]/55 flex items-center justify-center transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-xl glass-surface text-[#A1A1A1] hover:text-[#9DFF3F] hover:border-[#B6FF55]/55 flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -96,7 +103,7 @@ export function TestimonialsSection() {
               type="button"
               onClick={handleNext}
               aria-label="Next testimonial"
-              className="w-10 h-10 rounded-xl glass-surface text-[#A1A1AA] hover:text-white hover:border-[#8B5CF6]/55 flex items-center justify-center transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-xl glass-surface text-[#A1A1A1] hover:text-[#9DFF3F] hover:border-[#B6FF55]/55 flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -119,20 +126,26 @@ export function TestimonialsSection() {
               transition={{ duration: 0.38, ease: CINEMATIC_EASE }}
               className="space-y-6"
             >
-              <Quote className="w-7 h-7 text-[#D4AF37]/75" />
+              <Quote className="w-7 h-7 text-[#9DFF3F]/75" />
               <blockquote className="font-display text-xl sm:text-2xl text-white/95 leading-relaxed max-w-4xl">
-                &ldquo;{current.quote}&rdquo;
+                <WordReveal
+                  text={`\u201C${current.quote}\u201D`}
+                  immediate
+                  blur
+                  stagger={0.02}
+                  duration={0.4}
+                />
               </blockquote>
 
               <div className="pt-4 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <p className="text-sm font-semibold text-white">{current.name}</p>
-                  <p className="text-xs text-[#A1A1AA]">
+                  <p className="text-xs text-[#A1A1A1]">
                     {current.role} · {current.company}
                   </p>
                 </div>
-                <span className="text-xs font-medium text-[#D4AF37] tabular-nums">
-                  {current.outcome}
+                <span className="text-xs font-medium text-[#9DFF3F] tabular-nums">
+                  <ScrambleText text={current.outcome} immediate durationMs={640} />
                 </span>
               </div>
             </motion.div>
@@ -148,13 +161,13 @@ export function TestimonialsSection() {
                   onClick={() => setActiveIndex(idx)}
                   className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                     idx === activeIndex
-                      ? 'w-7 bg-gradient-to-r from-[#8B5CF6] to-[#D4AF37]'
+                      ? 'w-7 bg-gradient-to-r from-[#9DFF3F] to-[#B6FF55]'
                       : 'w-2.5 bg-white/20 hover:bg-white/40'
                   }`}
                 />
               ))}
             </div>
-            <span className="font-mono-tabular text-xs text-[#A1A1AA]">
+            <span className="font-mono-tabular text-xs text-[#A1A1A1]">
               {String(activeIndex + 1).padStart(2, '0')} / {String(TESTIMONIALS.length).padStart(2, '0')}
             </span>
           </div>
