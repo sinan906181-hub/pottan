@@ -125,12 +125,19 @@ export function ContactPanel({ onNotify }: { onNotify: (msg: string) => void }) 
             <div key={item.key} className="space-y-1.5">
               <label className="block text-xs font-medium text-[#A1A1A1]">{item.label}</label>
               <input
-                type="url"
+                type="text"
+                inputMode="url"
                 maxLength={FIELD_LIMITS.socialUrl}
                 value={draft[item.key as keyof SiteContact]}
                 onChange={(e) =>
                   setDraft({ ...draft, [item.key]: e.target.value })
                 }
+                onBlur={(e) => {
+                  const val = e.target.value.trim();
+                  if (val && !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(val)) {
+                    setDraft((prev) => ({ ...prev, [item.key]: `https://${val}` }));
+                  }
+                }}
                 placeholder="https://..."
                 className="w-full px-3.5 py-2.5 text-sm rounded-xl bg-[#08080A] border border-[#9DFF3F]/20 text-white focus:outline-none focus:border-[#B6FF55]"
               />

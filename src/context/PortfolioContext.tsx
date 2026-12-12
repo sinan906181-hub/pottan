@@ -97,22 +97,37 @@ function mergeProfile(raw?: Record<string, unknown> | null): SiteProfile {
     statsYears: String(raw.statsYears ?? DEFAULT_PROFILE.statsYears),
     statsProjects: String(raw.statsProjects ?? DEFAULT_PROFILE.statsProjects),
     statsClients: String(raw.statsClients ?? DEFAULT_PROFILE.statsClients),
-    location: String(raw.location ?? DEFAULT_PROFILE.location),
+    location:
+      !raw.location || raw.location === 'Available Worldwide · Remote Studio'
+        ? DEFAULT_PROFILE.location
+        : String(raw.location),
     availability: String(raw.availability ?? DEFAULT_PROFILE.availability),
   };
 }
 
 function mergeContact(raw?: Record<string, unknown> | null): SiteContact {
   if (!raw) return DEFAULT_CONTACT;
+  const legacyYoutube = 'https://www.youtube.com/channel/UCBL8Dawg35WZxhDpkk_xsdA';
+  const legacyPinterest = 'https://pin.it/4L9dxd26h';
+  const legacyLocation = 'Available Worldwide · Remote Studio';
   return {
     ctaHeading: String(raw.ctaHeading ?? DEFAULT_CONTACT.ctaHeading),
     ctaSubtext: String(raw.ctaSubtext ?? DEFAULT_CONTACT.ctaSubtext),
     email: String(raw.email ?? DEFAULT_CONTACT.email),
     phone: String(raw.phone ?? DEFAULT_CONTACT.phone),
-    location: String(raw.location ?? DEFAULT_CONTACT.location),
+    location:
+      !raw.location || raw.location === legacyLocation
+        ? DEFAULT_CONTACT.location
+        : String(raw.location),
     instagram: String(raw.instagram ?? DEFAULT_CONTACT.instagram),
-    youtube: String(raw.youtube ?? DEFAULT_CONTACT.youtube),
-    pinterest: String(raw.pinterest ?? DEFAULT_CONTACT.pinterest),
+    youtube:
+      !raw.youtube || raw.youtube === legacyYoutube
+        ? DEFAULT_CONTACT.youtube
+        : String(raw.youtube),
+    pinterest:
+      !raw.pinterest || raw.pinterest === legacyPinterest
+        ? DEFAULT_CONTACT.pinterest
+        : String(raw.pinterest),
     behance: String(raw.behance ?? DEFAULT_CONTACT.behance),
     linkedin: String(raw.linkedin ?? DEFAULT_CONTACT.linkedin),
     xTwitter: String(raw.xTwitter ?? DEFAULT_CONTACT.xTwitter),
@@ -537,30 +552,47 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
     setProfile(mergeProfile(data.profile ?? (payload as unknown as Record<string, unknown>)));
   };
 
+  const normalizeSocialUrl = (url: string) => {
+    const trimmed = url.trim();
+    if (!trimmed) return '';
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed)) return trimmed;
+    return `https://${trimmed}`;
+  };
+
   const saveContact = async (next: SiteContact) => {
+    const normalized: SiteContact = {
+      ...next,
+      instagram: normalizeSocialUrl(next.instagram),
+      youtube: normalizeSocialUrl(next.youtube),
+      pinterest: normalizeSocialUrl(next.pinterest),
+      behance: normalizeSocialUrl(next.behance),
+      linkedin: normalizeSocialUrl(next.linkedin),
+      xTwitter: normalizeSocialUrl(next.xTwitter),
+    };
     const urls = [
-      next.instagram,
-      next.youtube,
-      next.pinterest,
-      next.behance,
-      next.linkedin,
-      next.xTwitter,
+      normalized.instagram,
+      normalized.youtube,
+      normalized.pinterest,
+      normalized.behance,
+      normalized.linkedin,
+      normalized.xTwitter,
     ];
     if (urls.some((u) => !isSafeExternalUrl(u))) {
       throw new Error('Social links must start with https:// or http://.');
     }
     const payload: SiteContact = {
-      ctaHeading: clampString(next.ctaHeading, FIELD_LIMITS.ctaHeading) || DEFAULT_CONTACT.ctaHeading,
-      ctaSubtext: clampString(next.ctaSubtext, FIELD_LIMITS.ctaSubtext),
-      email: clampString(next.email, FIELD_LIMITS.email) || DEFAULT_CONTACT.email,
-      phone: clampString(next.phone, FIELD_LIMITS.phone),
-      location: clampString(next.location, FIELD_LIMITS.location),
-      instagram: clampString(next.instagram, FIELD_LIMITS.socialUrl),
-      youtube: clampString(next.youtube, FIELD_LIMITS.socialUrl),
-      pinterest: clampString(next.pinterest, FIELD_LIMITS.socialUrl),
-      behance: clampString(next.behance, FIELD_LIMITS.socialUrl),
-      linkedin: clampString(next.linkedin, FIELD_LIMITS.socialUrl),
-      xTwitter: clampString(next.xTwitter, FIELD_LIMITS.socialUrl),
+      ctaHeading:
+        clampString(normalized.ctaHeading, FIELD_LIMITS.ctaHeading) || DEFAULT_CONTACT.ctaHeading,
+      ctaSubtext: clampString(normalized.ctaSubtext, FIELD_LIMITS.ctaSubtext),
+      email: clampString(normalized.email, FIELD_LIMITS.email) || DEFAULT_CONTACT.email,
+      phone: clampString(normalized.phone, FIELD_LIMITS.phone),
+      location: clampString(normalized.location, FIELD_LIMITS.location),
+      instagram: clampString(normalized.instagram, FIELD_LIMITS.socialUrl),
+      youtube: clampString(normalized.youtube, FIELD_LIMITS.socialUrl),
+      pinterest: clampString(normalized.pinterest, FIELD_LIMITS.socialUrl),
+      behance: clampString(normalized.behance, FIELD_LIMITS.socialUrl),
+      linkedin: clampString(normalized.linkedin, FIELD_LIMITS.socialUrl),
+      xTwitter: clampString(normalized.xTwitter, FIELD_LIMITS.socialUrl),
     };
 
     const res = await authorizedFetch('/api/admin/contact', {

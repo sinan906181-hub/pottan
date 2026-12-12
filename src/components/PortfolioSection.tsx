@@ -17,7 +17,6 @@ import {
   ElectricButton,
   ExpandingGoldLine,
   ImageReveal,
-  RevealHeading,
   TiltCard,
   useIsDesktopPointer,
   useSafeViewportReveal,

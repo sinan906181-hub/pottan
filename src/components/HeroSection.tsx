@@ -234,7 +234,7 @@ export function HeroSection({ introReady = true }: { introReady?: boolean }) {
                 aria-label={`${HERO_STATEMENT_LINE_1} ${HERO_STATEMENT_LINE_2} ${HERO_STATEMENT_LINE_3}`}
                 onMouseEnter={() => isDesktopPointer && setTypographyHovered(true)}
                 onMouseLeave={() => setTypographyHovered(false)}
-                className={`font-display font-extrabold uppercase text-left text-[clamp(1.85rem,6.4vw,3.15rem)] lg:text-[clamp(2.45rem,4.2vw,4.1rem)] leading-[0.9] select-none transition-[letter-spacing] duration-300 ease-out ${
+                className={`font-display font-extrabold uppercase text-left text-[clamp(1.45rem,6.1vw,3.15rem)] sm:text-[clamp(2.1rem,5.4vw,3.3rem)] lg:text-[clamp(2.45rem,4.2vw,4.1rem)] leading-[0.9] select-none transition-[letter-spacing] duration-300 ease-out ${
                   typographyHovered && !shouldReduceMotion ? 'tracking-[-0.025em]' : 'tracking-[-0.04em]'
                 }`}
               >
@@ -565,6 +565,20 @@ export function HeroSection({ introReady = true }: { introReady?: boolean }) {
         >
           <a
             href="#about"
+            onClick={(e) => {
+              const target = document.getElementById('about');
+              if (!target) return;
+              e.preventDefault();
+              if (window.__lenisScrollTo && !shouldReduceMotion) {
+                window.__lenisScrollTo(target);
+              } else {
+                target.scrollIntoView({
+                  behavior: shouldReduceMotion ? 'auto' : 'smooth',
+                  block: 'start',
+                });
+              }
+              window.history.replaceState(null, '', '#about');
+            }}
             className="group inline-flex flex-col items-center gap-2 text-xs font-medium text-[#A1A1A1] hover:text-white transition-colors"
           >
             <span className="inline-flex items-center gap-2">

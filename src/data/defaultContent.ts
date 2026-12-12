@@ -118,7 +118,7 @@ export const DEFAULT_PROFILE: SiteProfile = {
   statsYears: '1 Year',
   statsProjects: '140+ Projects',
   statsClients: '65+ Clients',
-  location: 'Available Worldwide · Remote Studio',
+  location: 'Akode Kanjirakkavil',
   availability: 'Open for Selective Projects',
 };
 
@@ -128,10 +128,10 @@ export const DEFAULT_CONTACT: SiteContact = {
     'Whether you need a high-impact showreel, custom poster series, creator thumbnails, or a modern web presence, send a note and let us map out the vision.',
   email: 'ngsahal212@gmail.com',
   phone: '8086671798',
-  location: 'Available Worldwide · Remote Studio',
+  location: 'Akode Kanjirakkavil',
   instagram: '',
-  youtube: 'https://www.youtube.com/channel/UCBL8Dawg35WZxhDpkk_xsdA',
-  pinterest: 'https://pin.it/4L9dxd26h',
+  youtube: 'https://www.youtube.com/@pixora212',
+  pinterest: 'https://pin.it/1t4bEcszv',
   behance: '',
   linkedin: '',
   xTwitter: '',

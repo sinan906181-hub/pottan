@@ -226,6 +226,20 @@ function ServiceCard({
                   </p>
                   <a
                     href="#contact"
+                    onClick={(e) => {
+                      const target = document.getElementById('contact');
+                      if (!target) return;
+                      e.preventDefault();
+                      if (window.__lenisScrollTo && !shouldReduceMotion) {
+                        window.__lenisScrollTo(target);
+                      } else {
+                        target.scrollIntoView({
+                          behavior: shouldReduceMotion ? 'auto' : 'smooth',
+                          block: 'start',
+                        });
+                      }
+                      window.history.replaceState(null, '', '#contact');
+                    }}
                     className="group/book inline-flex items-center gap-1.5 font-semibold text-[#9DFF3F] hover:text-[#B6FF55] transition-colors"
                   >
                     <span>Book {service.title}</span>

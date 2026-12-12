@@ -7,6 +7,7 @@ import {
   useTransform,
 } from 'motion/react';
 import {
+  ArrowUpRight,
   Check,
   CheckCircle2,
   Copy,
@@ -62,6 +63,28 @@ export function ContactSection() {
     const match = val.match(/\d+\+?/);
     return match ? match[0] : fallback;
   };
+
+  const toExternalHref = (rawUrl: string) => {
+    const trimmed = rawUrl.trim();
+    if (!trimmed) return '';
+    return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  };
+
+  const extractYoutubeHandle = (rawUrl: string) => {
+    const match = rawUrl.match(/youtube\.com\/(@[A-Za-z0-9._-]+)/i);
+    return match ? match[1] : 'YouTube Channel';
+  };
+
+  const socialLinks = [
+    { label: 'YouTube', handle: extractYoutubeHandle(contact.youtube), url: contact.youtube },
+    { label: 'Pinterest', handle: 'Pin Board', url: contact.pinterest },
+    { label: 'Instagram', handle: 'Profile', url: contact.instagram },
+    { label: 'Behance', handle: 'Portfolio', url: contact.behance },
+    { label: 'LinkedIn', handle: 'Connect', url: contact.linkedin },
+    { label: 'X / Twitter', handle: 'Updates', url: contact.xTwitter },
+  ]
+    .map((item) => ({ ...item, href: toExternalHref(item.url) }))
+    .filter((item) => item.href.length > 0);
 
   const handleCopyEmail = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -308,6 +331,44 @@ export function ContactSection() {
                   </motion.div>
                 )}
               </div>
+
+              {/* Active Social Channels (YouTube, Pinterest, etc.) */}
+              {socialLinks.length > 0 && (
+                <div className="pt-2 space-y-2.5">
+                  <p className="text-[10px] font-mono-tabular uppercase tracking-[0.18em] text-[#A1A1A1]/75">
+                    Social Channels
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {socialLinks.map((social, idx) => (
+                      <motion.a
+                        key={social.label}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 10 }}
+                        animate={revealed ? { opacity: 1, y: 0 } : undefined}
+                        whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+                        transition={{
+                          duration: 0.35,
+                          delay: 0.22 + idx * 0.05,
+                          ease: CINEMATIC_EASE,
+                        }}
+                        className="group flex items-center justify-between gap-3 rounded-xl bg-[#0D0D0F] border border-white/[0.1] px-4 py-3 hover:border-[#9DFF3F]/55 hover:shadow-[0_10px_28px_-12px_rgba(157,255,63,0.3)] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[#9DFF3F]"
+                      >
+                        <span className="min-w-0">
+                          <span className="block text-xs font-semibold text-white group-hover:text-[#9DFF3F] transition-colors truncate">
+                            {social.label}
+                          </span>
+                          <span className="block text-[11px] text-[#A1A1A1] truncate">
+                            {social.handle}
+                          </span>
+                        </span>
+                        <ArrowUpRight className="w-4 h-4 text-[#9DFF3F] shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </motion.a>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* RIGHT COLUMN: Two Stacked Dark Cards (Form + Availability Promise Card) */}

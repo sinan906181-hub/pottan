@@ -7,7 +7,6 @@ import {
   CINEMATIC_EASE,
   CircularProgressRing,
   ExpandingGoldLine,
-  RevealHeading,
   TiltCard,
   useSafeViewportReveal,
 } from './motion/MotionPrimitives';

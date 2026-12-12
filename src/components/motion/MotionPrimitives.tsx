@@ -848,9 +848,27 @@ export function ElectricButton({
           { id, x: e.clientX - rect.left, y: e.clientY - rect.top },
         ]);
       }
-      onClick?.(e);
+      if (onClick) {
+        onClick(e);
+        return;
+      }
+      if (href && href.startsWith('#')) {
+        const target = document.getElementById(href.slice(1));
+        if (target) {
+          e.preventDefault();
+          if (window.__lenisScrollTo && !shouldReduceMotion) {
+            window.__lenisScrollTo(target);
+          } else {
+            target.scrollIntoView({
+              behavior: shouldReduceMotion ? 'auto' : 'smooth',
+              block: 'start',
+            });
+          }
+          window.history.replaceState(null, '', href);
+        }
+      }
     },
-    [onClick, shouldReduceMotion],
+    [onClick, href, shouldReduceMotion],
   );
 
   const variantClass =
